@@ -69,6 +69,7 @@
         ios-deploy
         iosSimHelper
         xcodes
+        xcodegen
       ];
 
       warnings =

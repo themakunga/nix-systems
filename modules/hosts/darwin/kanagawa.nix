@@ -65,6 +65,8 @@ in {
               lua5_4
               taplo
               rclone
+              go-task
+              yq-go
               (unstable.markitdown.overridePythonAttrs (old: {
                 dependencies = old.dependencies ++ (with unstable.markitdown.optional-dependencies; docx ++ pdf ++ pptx ++ xlsx ++ xls);
               }))
