@@ -67,6 +67,7 @@ in {
               rclone
               go-task
               yq-go
+              yamllint
               (unstable.markitdown.overridePythonAttrs (old: {
                 dependencies = old.dependencies ++ (with unstable.markitdown.optional-dependencies; docx ++ pdf ++ pptx ++ xlsx ++ xls);
               }))
