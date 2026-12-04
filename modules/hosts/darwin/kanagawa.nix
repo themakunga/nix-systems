@@ -66,6 +66,8 @@ in {
               taplo
               rclone
               go-task
+              ffmpeg
+              mpv
               yq-go
               yamllint
               (unstable.markitdown.overridePythonAttrs (old: {

@@ -72,6 +72,8 @@ in {
               lua5_4
               taplo
               rclone
+              ffmpeg
+              mpv
             ];
 
             casks = ["tigervnc" "miniconda" "qmk-toolbox"];
