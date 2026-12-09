@@ -4,21 +4,16 @@
 # Módulo auto-gestionado.
 # =========================================================
 # Módulo: applicationModules.hermes
-# Hermes AI Agent: paquete nativo en Darwin y contenedor rootless en NixOS.
+# Native Hermes CLI; existing Linux rootless container data is retained.
 {
   self,
   inputs,
   ...
 }: {
-  flake.applicationModules.hermes = self.lib.mkAppModule "hermes" "Hermes AI Agent con Obsidian en Podman rootless" {
-    meta = {
-      pkgs,
-      lib,
-      options,
-      ...
-    }: {
+  flake.applicationModules.hermes = self.lib.mkAppModule "hermes" "Native Hermes AI Agent" {
+    meta = {pkgs, ...}: {
       level = "system";
-      packages = lib.optionals (options ? homebrew) [
+      packages = [
         inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.minimal
       ];
     };
@@ -116,7 +111,7 @@
             /run/wrappers/bin/sudo -H -u hermes mv "$LEGACY_WIKI_DIR" "$WIKI_DIR"
             /run/wrappers/bin/sudo -H -u hermes ln -s "$WIKI_DIR" "$LEGACY_WIKI_DIR"
           fi
-          WIKI_REPO="git@github.com:themakunga/agent-wiki.git"
+          WIKI_REPO="git@github.com:themakunga/amgmt.git"
           if [ ! -d "$WIKI_DIR/.git" ]; then
             echo "=> Clonando agent-wiki para hermes..."
             /run/wrappers/bin/sudo -H -u hermes env HOME=/opt/hermes \

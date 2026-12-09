@@ -47,12 +47,29 @@ in {
               matcha.enable = true;
               glados-tts.enable = true;
               nlm.enable = true;
+              claude-code.enable = true;
+              opencode.enable = true;
+              gemini-cli.enable = true;
+              llama = {
+                enable = true;
+                package = pkgs.unstable.llama-cpp;
+                server.enable = true;
+                host = "127.0.0.1";
+                port = 8080;
+                maxModels = 1;
+              };
             };
+
             services.tiling.enable = true;
             packages = with pkgs; [
               lua5_4
               taplo
               rclone
+              go-task
+              ffmpeg
+              mpv
+              yq-go
+              yamllint
               (unstable.markitdown.overridePythonAttrs (old: {
                 dependencies = old.dependencies ++ (with unstable.markitdown.optional-dependencies; docx ++ pdf ++ pptx ++ xlsx ++ xls);
               }))

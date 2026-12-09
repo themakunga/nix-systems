@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+
+output='MacBook Pro Speakers'
+input='MacBook Pro Microphone'
+for type in output input; do
+  case "$type" in
+    output) device=$output ;;
+    input) device=$input ;;
+  esac
+  if ! SwitchAudioSource -a -t "$type" | grep -Fxq -- "$device"; then
+    printf 'Audio %s device not found: %s\n' "$type" "$device" >&2
+    exit 1
+  fi
+done
+SwitchAudioSource -t output -s "$output"
+SwitchAudioSource -t input -s "$input"

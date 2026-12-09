@@ -43,6 +43,7 @@
       ];
 
       applicationModules = [
+        "ai"
         "point-reader"
         "glados-tts"
         "bat"

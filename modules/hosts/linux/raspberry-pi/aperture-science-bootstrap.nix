@@ -40,10 +40,8 @@ in {
         ];
       })
       ++ [
-        ({pkgs, ...}: {
+        {
           networking.hostName = "aperture-bootstrap";
-
-          environment.systemPackages = [inputs.claws.packages.${pkgs.stdenv.hostPlatform.system}.default];
 
           sops = {
             defaultSopsFile = "${inputs.secrets}/common.yaml";
@@ -70,7 +68,7 @@ in {
           };
 
           system.stateVersion = "26.05";
-        })
+        }
       ];
   };
 }

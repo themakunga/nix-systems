@@ -75,9 +75,16 @@ in {
           "zoxide"
           "tailscale.core"
           "ollama"
+          "terminal-zsh"
           "wezterm" # Terminal principal — instala wezterm + stow ~/.wezterm.lua (TokyoNight Storm)
           "neovim" # Editor — instala neovim 0.12 + stow ~/.config/nvim/ desde public-dotfiles
-          "hermes" # Hermes AI Agent con Obsidian oficial en Podman rootless (/opt/hermes)
+          "github-cli"
+          "ai"
+          "coding-agents"
+          "ub-mode"
+          "newsboat"
+          "glow"
+          "hermes" # Native Hermes CLI; preserve legacy container data.
           "remote-touchpad" # iPad como teclado/touchpad via uinput — Safari en :9100
           "glados-tts" # Voz GLaDOS para hooks de agentes (Piper + mpv); wheatley necesita salida de audio
         ];
@@ -96,6 +103,11 @@ in {
           };
 
           config = {
+            nix.settings = {
+              extra-substituters = ["https://themakunga.cachix.org"];
+              extra-trusted-public-keys = ["themakunga.cachix.org-1:6G4uSeEclXBILBnmlbDsTAapL2vE0ndx4laL02AzzR0="];
+            };
+
             my = {
               primaryUser.username = "nicolas";
               dotfiles = {
@@ -128,6 +140,10 @@ in {
                   } # ~/.config/waybar/
                   {name = "wezterm";} # ~/.wezterm.lua
                   {name = "git";} # ~/.gitconfig
+                  {
+                    name = "btop";
+                    isConfig = true;
+                  }
                   {name = "tmux";} # ~/.tmux.conf
                   {
                     name = "nvim";
@@ -165,6 +181,10 @@ in {
                         name = "ohmyposh";
                         isConfig = true;
                       } # ~/.config/ohmyposh/
+                      {
+                        name = "btop";
+                        isConfig = true;
+                      }
                       {name = "tmux";} # ~/.tmux.conf
                       {name = "zoxide";} # ~/.config/zoxide/
                       {
@@ -192,7 +212,16 @@ in {
                 forecast = ["d" "w"];
               };
               nix-anywhere.enable = true;
-              packages = [pkgs.rclone];
+              packages = with pkgs; [rclone btop htop glab ffmpeg mpv vim firefox kdePackages.dolphin hyprpaper];
+              agentWiki = {
+                githubTokenFile = config.sops.secrets."applications/gh/token".path;
+                additionalUsers = [
+                  {
+                    user = "nicolas";
+                    home = "/home/nicolas";
+                  }
+                ];
+              };
 
               # SOPS: hosts/aperture-science.yaml contiene wheatley/password (SHA-512).
               hostSecrets.file = "${inputs.secrets.outPath}/hosts/aperture-science.yaml";
@@ -206,7 +235,11 @@ in {
 
               # Contraseña de wheatley vía SOPS — necesaria para login con tuigreet.
               # Override del null default del userModule.
-              userProfiles.wheatley.hashedPasswordFile = config.sops.secrets."wheatley-password".path;
+              userProfiles.wheatley = {
+                hashedPasswordFile = config.sops.secrets."wheatley-password".path;
+                isAdmin = lib.mkForce true;
+                shell = lib.mkForce pkgs.zsh;
+              };
 
               base-machine = {
                 enable = true;
@@ -214,9 +247,16 @@ in {
               };
 
               apps = {
+                terminal-zsh.enable = true;
                 tailscale-core.enable = true;
                 handy.enable = true;
                 wechat.enable = true;
+                github-cli.enable = true;
+                codex.enable = true;
+                claude-code.enable = true;
+                gemini-cli.enable = true;
+                coding-agents.enable = true;
+                ub-mode.enable = true;
                 hermes.enable = true; # Hermes AI Agent — solo en aperture-science
                 glados-tts.enable = true; # Voz GLaDOS para hooks de agentes de wheatley
                 remote-touchpad.enable = true; # iPad como teclado/touchpad — solo en aperture-science
@@ -261,14 +301,7 @@ in {
               };
             };
 
-            # Paquetes del stack terminal (fastfetch, oh-my-posh, fzf).
-            # wezterm y neovim los instalan sus respectivos applicationModules.
             environment.systemPackages = with pkgs; [
-              # ── Terminal & prompt ───────────────────────────────────────────
-              fastfetch # panel de sistema — config en ~/.config/fastfetch/
-              oh-my-posh # prompt para bash (y zsh) — config en ~/.config/ohmyposh/
-              fzf # fuzzy finder — integrado en .bashrc
-
               # ── Lanzador Wayland ────────────────────────────────────────────
               wofi # launcher Wayland (reemplaza rofi) — config en ~/.config/wofi/
 
@@ -297,6 +330,7 @@ in {
                 linger = true;
               };
               wheatley.extraGroups = ["uinput"];
+              wheatley.packages = with pkgs; [btop htop ctop];
             };
 
             services = {
@@ -382,7 +416,7 @@ in {
                 if [ ! -d "$WIKI_DIR/.git" ]; then
                   echo "Clonando agent-wiki para glados..."
                   /run/wrappers/bin/sudo -H -u glados env HOME=/opt/glados \
-                    ${pkgs.git}/bin/git clone "git@github.com:themakunga/agent-wiki.git" "$WIKI_DIR" 2>/dev/null || true
+                    ${pkgs.git}/bin/git clone "git@github.com:themakunga/amgmt.git" "$WIKI_DIR" 2>/dev/null || true
                 else
                   /run/wrappers/bin/sudo -H -u glados env HOME=/opt/glados \
                     ${pkgs.git}/bin/git -C "$WIKI_DIR" pull origin main 2>/dev/null || true
