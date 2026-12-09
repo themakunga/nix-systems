@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+
+device='head radio'
+for type in output input; do
+  if ! SwitchAudioSource -a -t "$type" | grep -Fxq -- "$device"; then
+    printf 'Audio %s device not found: %s\n' "$type" "$device" >&2
+    exit 1
+  fi
+done
+SwitchAudioSource -t output -s "$device"
+SwitchAudioSource -t input -s "$device"

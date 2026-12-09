@@ -25,6 +25,8 @@
     config = mkIf cfg.enable {
       environment.systemPackages = with pkgs; [
         switchaudio-osx
+        (writeShellScriptBin "audio-hyperx" (builtins.readFile ../../../scripts/audio-hyperx))
+        (writeShellScriptBin "audio-head-radio" (builtins.readFile ../../../scripts/audio-head-radio))
       ];
 
       system.activationScripts.postActivation.text = lib.mkAfter ''
