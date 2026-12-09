@@ -325,6 +325,7 @@ in {
                 linger = true;
               };
               wheatley.extraGroups = ["uinput"];
+              wheatley.packages = with pkgs; [btop htop ctop];
             };
 
             services = {
