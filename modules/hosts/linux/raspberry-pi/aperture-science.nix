@@ -207,7 +207,7 @@ in {
                 forecast = ["d" "w"];
               };
               nix-anywhere.enable = true;
-              packages = with pkgs; [rclone btop htop glab ffmpeg mpv];
+              packages = with pkgs; [rclone btop htop glab ffmpeg mpv vim firefox kdePackages.dolphin hyprpaper];
               agentWiki = {
                 githubTokenFile = config.sops.secrets."applications/gh/token".path;
                 additionalUsers = [
