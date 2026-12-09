@@ -27,6 +27,7 @@
         switchaudio-osx
         (writeShellScriptBin "audio-desktop" (builtins.readFile ../../../scripts/audio-desktop))
         (writeShellScriptBin "audio-remote" (builtins.readFile ../../../scripts/audio-remote))
+        (writeShellScriptBin "audio-back" (builtins.readFile ../../../scripts/audio-back))
       ];
 
       system.activationScripts.postActivation.text = lib.mkAfter ''
