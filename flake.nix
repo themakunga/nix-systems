@@ -84,11 +84,6 @@
 
     lazyjira.url = "github:textfuel/lazyjira";
 
-    claws = {
-      url = "github:clawscli/claws/v0.18.1";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-
     hermes-agent = {
       url = "github:NousResearch/hermes-agent";
       # shortcut: Hermes needs patchelf 0.19.2 until its upstream patch is version-guarded.
