@@ -14,15 +14,6 @@ name: Build & Cache aperture-science
 on:
   push:
     branches: [main]
-    paths:
-      - flake.nix
-      - flake.lock
-      - modules/hosts/linux/raspberry-pi/aperture-science*.nix
-      - modules/modules/rpi/**
-      - modules/modules/nixos/**
-      - modules/modules/common/**
-      - modules/profiles/**
-      - modules/applications/**
   workflow_dispatch:
 permissions:
   contents: read
@@ -66,6 +57,7 @@ jobs:
               profile install nixpkgs#cachix
           # run: tiene acceso al workspace y a los env vars de arriba.
           run: |
+            set -o pipefail
             . /root/.nix-profile/etc/profile.d/nix.sh
             cd "$GITHUB_WORKSPACE"
 

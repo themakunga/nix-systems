@@ -103,6 +103,11 @@ in {
           };
 
           config = {
+            nix.settings = {
+              extra-substituters = ["https://themakunga.cachix.org"];
+              extra-trusted-public-keys = ["themakunga.cachix.org-1:6G4uSeEclXBILBnmlbDsTAapL2vE0ndx4laL02AzzR0="];
+            };
+
             my = {
               primaryUser.username = "nicolas";
               dotfiles = {

@@ -55,7 +55,8 @@ with tempfile.TemporaryDirectory(prefix="motherbase-switch-") as temporary:
         hostname = {"switch-msf": "msf", "switch-aperture": "aperture-science"}.get(target, "motherbase")
         assert log.read_text().splitlines() == [
             "run", "nixpkgs#nixos-rebuild", "--", "switch", "--flake", ".#" + hostname,
-            "--target-host", "root@" + address, "--build-host", builder, "--fast",
+            "--target-host", "root@" + address, "--build-host", builder,
+            *(["--use-substitutes"] if target == "switch-aperture" else []), "--no-reexec",
         ]
     (directory / "nix").write_text("#!/bin/sh\nexit 42\n")
     for target in ["switch-motherbase", "switch-msf", "switch-aperture"]:

@@ -114,6 +114,7 @@ switch-aperture: ## Switch aperture-science over SSH. Usage: make switch-apertur
 	  --flake .#aperture-science \
 	  --target-host "root@$(APERTURE_TARGET)" \
 	  --build-host "$(or $(BUILD_HOST),root@$(APERTURE_TARGET))" \
+	  --use-substitutes \
 	  --no-reexec
 
 build-installer-x86: ## Genera ISO de instalación x86_64 con llaves SSH pre-cargadas. Flashear a USB para bare metal. Uso: make build-installer-x86

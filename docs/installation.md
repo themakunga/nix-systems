@@ -36,6 +36,10 @@ For `switch-aperture`, the existing `APERTURE_IP` override remains supported whe
 `TARGET_IP` is not explicitly supplied. Its default is now `aperture-science.local`.
 The build and activation run on `root@TARGET_IP`, requiring root SSH access. To use another
 builder, add `BUILD_HOST=builder@linux-builder`. `deploy-motherbase` is a compatibility alias.
+For aperture-science, the target uses the configured Cachix cache for available build results.
+The cache workflow builds main; wait for it to succeed before deploying that revision for the best reuse.
+Changes not present in that build can still require compilation. The first deployment must build
+with the target's existing cache configuration before the new settings take effect.
 These targets do not stage files in Git or use local `sudo`. Existing tracked worktree changes are still part of the flake;
 review them before applying. This switches the complete host configuration.
 
