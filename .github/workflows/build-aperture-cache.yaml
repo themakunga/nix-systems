@@ -6,9 +6,8 @@
 # === DOCUMENTATION ===
 # File: build-aperture-cache.yaml
 # Path: ./.github/workflows/build-aperture-cache.yaml
-# Description: Build nativo aarch64 de aperture-science en GitHub Actions usando
-#              uraimo/run-on-arch-action. Empuja el closure a Cachix para acelerar
-#              deploys desde el Pi y desde otros runners.
+# Description: Build aperture-science on a native ARM64 runner and push its
+#              system closure to Cachix.
 # =====================
 name: Build & Cache aperture-science
 on:
@@ -20,7 +19,7 @@ permissions:
 jobs:
   build:
     name: aarch64 native build → Cachix
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     # linux-rpi kernel compila from scratch cuando cambia la versión de nixpkgs.
     # 180 min es el margen seguro para un build completo sin cache.
     timeout-minutes: 180
@@ -28,71 +27,29 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 1
-      - uses: uraimo/run-on-arch-action@v3
-        name: Build aperture-science on aarch64 and push to Cachix
+      - name: Load private-input SSH key
+        env:
+          CI_SSH_KEY_BASE64: ${{ secrets.SECRETS_REPO_SSH_KEY_BASE64 }}
+        run: bash scripts/setup-ci-ssh.sh
+      - uses: cachix/install-nix-action@v32
         with:
-          arch: aarch64
-          distro: ubuntu22.04
-          githubToken: ${{ github.token }}
-          # Los env vars solo están disponibles en `run`, no en `install`.
-          # No exponer secrets en `install` (Docker build layer).
-          env: |
-            CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
-            SSH_PRIVATE_KEY_B64: ${{ secrets.SECRETS_REPO_SSH_KEY_BASE64 }}
-            GH_ACCESS_TOKEN: ${{ secrets.GH_TOKEN_SECRETS }}
-          # install: prepara la imagen base (sin secrets, sin env vars de arriba).
-          install: |
-            apt-get update -q -y
-            apt-get install -q -y curl xz-utils git openssh-client
-
-            # Nix (single-user — sin systemd daemon en Docker)
-            # El installer usa sudo para crear /nix pero sudo no existe en la imagen base;
-            # pre-crearlo como root evita el fallo.
-            mkdir -m 0755 /nix
-            curl -L https://nixos.org/nix/install | sh -s -- --no-daemon
-            . /root/.nix-profile/etc/profile.d/nix.sh
-
-            # Cachix CLI — habilita flakes via flag para no depender de nix.conf aún
-            nix --extra-experimental-features "nix-command flakes" \
-              profile install nixpkgs#cachix
-          # run: tiene acceso al workspace y a los env vars de arriba.
-          run: |
-            set -o pipefail
-            . /root/.nix-profile/etc/profile.d/nix.sh
-            cd "$GITHUB_WORKSPACE"
-
-            # Nix config permanente — sustituye la instalación mínima del install
-            mkdir -p /root/.config/nix
-            cat > /root/.config/nix/nix.conf <<EOF
-            experimental-features = nix-command flakes
+          github_access_token: ${{ secrets.GH_TOKEN_SECRETS }}
+          extra_nix_config: |
             extra-substituters = https://cache.nixos.org https://themakunga.cachix.org
             extra-trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= themakunga.cachix.org-1:6G4uSeEclXBILBnmlbDsTAapL2vE0ndx4laL02AzzR0=
-            access-tokens = github.com=${GH_ACCESS_TOKEN}
-            EOF
-
-            # SSH para flake inputs privados
-            mkdir -p /root/.ssh
-            printf '%s' "$SSH_PRIVATE_KEY_B64" | base64 -d > /root/.ssh/id_rsa
-            chmod 600 /root/.ssh/id_rsa
-            ssh-keyscan github.com >> /root/.ssh/known_hosts 2>/dev/null
-
-            # Cachix auth
-            cachix authtoken "$CACHIX_AUTH_TOKEN"
-            cachix use themakunga
-
-            # Build — nix descarga desde Cachix lo que ya está cacheado
-            echo "=> Architecture: $(uname -m)"
-            echo "=> Building aperture-science..."
-            nix build .#nixosConfigurations.aperture-science.config.system.build.toplevel \
-              --no-link \
-              --print-out-paths \
-              2>&1 | tee build.log
-
-            SYSTEM=$(grep "^/nix/store" build.log | tail -1)
-            echo "=> System path: $SYSTEM"
-
-            # Push del closure completo a Cachix
-            echo "=> Pushing closure to Cachix..."
-            nix-store -qR "$SYSTEM" | tee /tmp/closure.txt | wc -l | xargs -I{} echo "=> {} paths to push"
-            cachix push themakunga < /tmp/closure.txt
-            echo "=> Done."
+      - uses: cachix/cachix-action@v18
+        with:
+          name: themakunga
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          skipPush: true
+      - name: Build aperture-science and push its closure to Cachix
+        run: |
+          set -euo pipefail
+          echo "=> Building aperture-science on $(uname -m)..."
+          SYSTEM=$(nix build .#nixosConfigurations.aperture-science.config.system.build.toplevel \
+            --no-link --print-out-paths)
+          echo "=> Pushing $SYSTEM to Cachix..."
+          cachix push themakunga "$SYSTEM"
+      - name: Stop SSH agent
+        if: always() && env.SSH_AGENT_PID != ''
+        run: ssh-agent -k >/dev/null

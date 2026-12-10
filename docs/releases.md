@@ -7,15 +7,13 @@
 ## English
 
 1. **`develop`:** integration and default branch. Pushes and pull requests run CI and
-   security checks. The manual **Promote develop to main** workflow opens a promotion
-   PR and builds a prerelease; it does not merge `main` automatically.
+   security checks. Select `develop` in **Actions → Promote develop to main →
+   Run workflow** to open a promotion PR and publish a prerelease.
 2. **`main`:** stable source approved by the owner. **Release** always snapshots this
    branch once, then builds both installers from that exact commit. It never pushes
    a changelog commit to `main`.
 3. **Manual stable release:** open **Actions → Release → Run workflow**, select
-   `develop` (or `main` after the updated workflow reaches it), and choose `auto`,
-   `patch`, `minor` or `major`. The selected workflow branch does not change the
-   installer source: it is always `main`.
+   `main`, and choose `auto`, `patch`, `minor` or `major`.
 4. **Weekly stable release:** Mondays at **10:00 UTC**, the workflow checks for new
    main commits. With none, it skips the builds. `auto` uses Conventional Commits:
    breaking changes increment major, `feat` increments minor, and other new commits
@@ -45,15 +43,13 @@ actionlint .github/workflows/release.yaml
 ## Español
 
 1. **`develop`:** rama de integración y predeterminada. Los pushes y PR ejecutan CI
-   y seguridad. **Promote develop to main** abre un PR de promoción y genera un
-   prerelease; no fusiona `main` automáticamente.
+   y seguridad. Selecciona `develop` en **Actions → Promote develop to main →
+   Run workflow** para abrir un PR de promoción y publicar un prerelease.
 2. **`main`:** fuente estable aprobada por el propietario. **Release** toma una única
    revisión de esta rama y construye ambos instaladores desde ella. No publica
    commits de changelog en `main`.
-3. **Release manual:** abre **Actions → Release → Run workflow**, selecciona `develop`
-   (o `main` cuando incorpore el workflow actualizado) y elige `auto`, `patch`, `minor`
-   o `major`. Las imágenes siempre proceden de `main`, independientemente de la rama
-   elegida para ejecutar el workflow.
+3. **Release manual:** abre **Actions → Release → Run workflow**, selecciona `main`
+   y elige `auto`, `patch`, `minor` o `major`.
 4. **Release semanal:** cada lunes a las **10:00 UTC**, comprueba si hay commits nuevos
    en `main`. Sin cambios, omite las compilaciones. `auto` sigue Conventional Commits:
    cambios incompatibles incrementan la versión mayor, `feat` la menor y el resto
