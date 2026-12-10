@@ -9,25 +9,25 @@ repos:
       - id: trailing-whitespace
         name: 'Formatter - trailing-whitespace - All files - pre-commit'
         stages: [pre-commit]
-        exclude: '^(MODULES\.md|CHANGELOG\.md|update_log\.txt)$'
+        exclude: '^(CHANGELOG\.md|update_log\.txt)$'
       - id: end-of-file-fixer
         name: 'Formatter - end-of-file-fixer - All files - pre-commit'
         stages: [pre-commit]
-        exclude: '^(MODULES\.md|CHANGELOG\.md|update_log\.txt)$'
+        exclude: '^(CHANGELOG\.md|update_log\.txt)$'
       - id: check-yaml
         name: 'Checker - check-yaml - .yaml, .yml - pre-commit'
         stages: [pre-commit]
       - id: check-added-large-files
         name: 'Checker - check-added-large-files - All files - pre-commit'
         stages: [pre-commit]
-        exclude: '^media/'
+        exclude: '^assets/'
       - id: check-merge-conflict
         name: 'Checker - check-merge-conflict - All files - pre-commit'
         stages: [pre-commit]
       - id: mixed-line-ending
         name: 'Formatter - mixed-line-ending - All files - pre-commit'
         stages: [pre-commit]
-        exclude: '^(MODULES\.md|CHANGELOG\.md|update_log\.txt)$'
+        exclude: '^(CHANGELOG\.md|update_log\.txt)$'
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.18.2
     hooks:
@@ -52,7 +52,7 @@ repos:
         name: 'Formatter - prettier - pre-commit'
         stages: [pre-commit]
         exclude_types: [yaml, markdown]
-        exclude: '^(MODULES\.md|CHANGELOG\.md|flake\.lock)$'
+        exclude: '^(CHANGELOG\.md|flake\.lock)$'
   - repo: https://github.com/mrtazz/checkmake
     rev: v0.3.0
     hooks:
@@ -77,17 +77,38 @@ repos:
         stages: [pre-commit]
       - id: release-pipeline-tests
         name: 'Checker - release pipeline regression tests'
-        entry: python3 -m unittest discover -s tests -p test_release_pipeline.py
+        entry: python3 -m unittest discover -s .test/tests -p test_release_pipeline.py
         language: system
         stages: [pre-commit]
-        files: '^(scripts/(release_version.py|collect-release-artifacts.sh|publish-release.sh)|tests/test_release_pipeline.py|.github/workflows/release.yaml)$'
+        files: '^(\.test/scripts/(release_version.py|collect-release-artifacts.sh|publish-release.sh)|\.test/tests/test_release_pipeline.py|.github/workflows/release.yaml)$'
         pass_filenames: false
       - id: ci-secret-handling-tests
         name: 'Checker - CI SSH secrecy and prerelease failure tests'
-        entry: python3 -m unittest discover -s tests -p test_ci_secret_handling.py
+        entry: python3 -m unittest discover -s .test/tests -p test_ci_secret_handling.py
         language: system
         stages: [pre-commit]
-        files: '^(scripts/(setup-ci-ssh|collect-release-artifacts).sh|tests/test_ci_secret_handling.py|.github/workflows/.*\.yaml)$'
+        files: '^(\.test/scripts/(setup-ci-ssh|collect-release-artifacts).sh|\.test/tests/test_ci_secret_handling.py|.github/workflows/.*\.yaml)$'
+        pass_filenames: false
+      - id: repository-test-coverage
+        name: 'Repository tests and Python coverage'
+        entry: nix shell .#test-python --command make coverage
+        language: system
+        stages: [pre-push]
+        always_run: true
+        pass_filenames: false
+      - id: host-assignments
+        name: 'Verify host profiles and application scope'
+        entry: nix eval --impure --json --file .test/tests/check-host-assignments.nix
+        language: system
+        stages: [pre-push]
+        always_run: true
+        pass_filenames: false
+      - id: readme-host-tree
+        name: 'Verify the evaluated host tree in README'
+        entry: python3 .test/scripts/render-host-tree.py --check
+        language: system
+        stages: [pre-push]
+        always_run: true
         pass_filenames: false
       - id: nix-flake-check
         name: 'Checker - nix flake check - flake.nix - pre-push'
@@ -139,4 +160,4 @@ repos:
           - MD013
           - MD024
           - MD036
-        exclude: '^(MODULES\.md|CHANGELOG\.md)$'
+        exclude: '^(CHANGELOG\.md)$'

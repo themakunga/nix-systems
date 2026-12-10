@@ -102,8 +102,18 @@
 
       _module.args = {inherit globals;};
 
+      perSystem = {pkgs, ...}: {
+        devShells.default = pkgs.mkShell (import ./develop.nix {inherit pkgs;});
+        packages.test-python = pkgs.callPackage ./packages/test-python/package.nix {};
+        packages.docs = pkgs.callPackage ./packages/docs/package.nix {inherit (inputs) self;};
+      };
+
       imports = [
+        ./default.nix
         (inputs.import-tree ./modules)
+        (inputs.import-tree ./Profiles)
+        (inputs.import-tree ./hosts)
+        (inputs.import-tree ./lib)
       ];
     };
 }

@@ -1,0 +1,43 @@
+# =========================================================
+# Archivo de Configuración de NixOS / Home Manager
+# Repositorio: TheMakunga Infrastructure
+# Módulo auto-gestionado.
+# =========================================================
+{
+  flake.profileModules.latam = {config, ...}: let
+    sopsConf = {
+      owner = config.my.userProfiles.nicolas-work.username or "nicolas";
+    };
+  in {
+    sops.secrets = {
+      "profiles/latam/ssh/private_key" = sopsConf;
+      "profiles/latam/gpg/private_key" = sopsConf;
+      "profiles/latam/gpg/public_key" = sopsConf;
+      "profiles/latam/gpg/key_id" = sopsConf;
+    };
+
+    my = {
+      apps = {
+        github-cli.enable = true;
+        gitlab-cli.enable = true;
+      };
+    };
+
+    programs = {
+      sops.gpg = {
+        enable = true;
+        keys = [
+          {
+            name = "latam-key";
+            publicKey = config.sops.secrets."profiles/latam/gpg/public_key".path;
+            privateKey = config.sops.secrets."profiles/latam/gpg/private_key".path;
+          }
+        ];
+      };
+
+      # workspace declarado en el archivo de identidades del host
+      # (outer-heaven-workspaces.nix o equivalente por host)
+      git-identity.enable = true;
+    };
+  };
+}

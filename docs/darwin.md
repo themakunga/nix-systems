@@ -25,8 +25,8 @@ Review pending work first. A dirty Git warning remains expected with uncommitted
 Validate the output behavior without installing apps or changing audio devices:
 
 ```sh
-python3 scripts/check-mas-activation.py
-python3 scripts/check-quiet-activation.py
+python3 .test/tests/check-mas-activation.py
+python3 .test/tests/check-quiet-activation.py
 ```
 
 ### Containers
@@ -48,8 +48,8 @@ antes de usarlos. El aviso de Git sucio permanece mientras haya archivos sin com
 Las comprobaciones de MAS y audio no instalan aplicaciones ni cambian dispositivos:
 
 ```sh
-python3 scripts/check-mas-activation.py
-python3 scripts/check-quiet-activation.py
+python3 .test/tests/check-mas-activation.py
+python3 .test/tests/check-quiet-activation.py
 ```
 
 ### Contenedores con Podman
@@ -61,7 +61,7 @@ una terminal nueva para cargar `DOCKER_HOST`. Los datos existentes de Colima
 se conservan; sus imágenes y volúmenes no se migran automáticamente.
 
 ```bash
-nix eval --offline --impure --json --file scripts/check-containers.nix
+nix eval --offline --impure --json --file .test/tests/check-containers.nix
 podman machine list
 docker info
 docker compose version

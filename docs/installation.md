@@ -46,7 +46,7 @@ review them before applying. This switches the complete host configuration.
 Check command routing without contacting or activating any host:
 
 ```bash
-python3 scripts/check-motherbase-switch.py
+python3 .test/tests/check-motherbase-switch.py
 ```
 
 ### Raspberry Pi installers

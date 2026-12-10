@@ -11,13 +11,23 @@ APERTURE_IP ?= aperture-science.local
 # Por defecto vacío → cada switch-* buildea en el propio destino (sin cross-compile).
 BUILD_HOST ?=
 
-.PHONY: all test help install-nix bootstrap-darwin switch-outer-heaven switch-outer-heaven-fix switch-kanagawa switch-kanagawa-fix switch-motherbase switch-msf switch-steamdeck deploy-aperture switch-aperture deploy-black-mesa switch-black-mesa deploy-valve switch-valve deploy-motherbase build-host build-vm build-sd build-bootstrap build-installer-x86 deploy-x86 check fmt sops-common sops-host update clean shell
+.PHONY: all test coverage host-tree help install-nix bootstrap-darwin switch-outer-heaven switch-outer-heaven-fix switch-kanagawa switch-kanagawa-fix switch-motherbase switch-msf switch-steamdeck deploy-aperture switch-aperture deploy-black-mesa switch-black-mesa deploy-valve switch-valve deploy-motherbase build-host build-vm build-sd build-bootstrap build-installer-x86 deploy-x86 check fmt sops-common sops-host update clean shell
 
 all: ## Objetivo por defecto requerido por checkmake
 	@echo "No default 'all' target configured. Please specify a target like 'switch-outer-heaven'."
 
-test: ## Objetivo de pruebas requerido por checkmake
-	@echo "No tests configured for this infrastructure repository yet."
+test: ## Run local script regression tests
+	python3 -m unittest discover -s .test/tests
+
+coverage: ## Run script tests and report Python statement coverage
+	python3 -m coverage erase
+	python3 -m coverage run -m unittest discover -s .test/tests
+	python3 -m coverage combine
+	python3 -m coverage report
+
+host-tree: ## Update the evaluated host inventory in README.md
+	python3 .test/scripts/render-host-tree.py
+
 
 help: ## Muestra este menú de ayuda
 	@echo "========================================================="
@@ -104,7 +114,7 @@ switch-steamdeck: ## Aplica la configuración en steamdeck
 deploy-aperture: ## [INICIAL] Instala aperture-science vía nixos-anywhere (desde bootstrap SD). Uso: make deploy-aperture [TARGET_IP=192.168.x.x]
 	@echo "=> Instalación inicial de aperture-science en $(or $(TARGET_IP),$(APERTURE_IP)) (bootstrap → NVMe)..."
 	git add -A
-	./scripts/deploy.sh $(or $(TARGET_IP),$(APERTURE_IP)) .#aperture-science
+	./.test/scripts/deploy.sh $(or $(TARGET_IP),$(APERTURE_IP)) .#aperture-science
 
 APERTURE_TARGET = $(if $(filter file,$(origin TARGET_IP)),$(APERTURE_IP),$(TARGET_IP))
 
@@ -125,8 +135,8 @@ build-installer-x86: ## Genera ISO de instalación x86_64 con llaves SSH pre-car
 
 deploy-x86: ## [SMART] Detecta SO y despliega x86_64. NixOS→nixos-rebuild, Linux→nixos-anywhere+kexec. Uso: make deploy-x86 HOST=motherbase TARGET_IP=x.x.x.x
 	@echo "=> Deploy inteligente de $(HOST) en $(TARGET_IP)..."
-	@chmod +x scripts/deploy-linux.sh
-	@./scripts/deploy-linux.sh $(HOST) $(TARGET_IP)
+	@chmod +x .test/scripts/deploy-linux.sh
+	@./.test/scripts/deploy-linux.sh $(HOST) $(TARGET_IP)
 
 build-bootstrap: ## Genera la imagen SD de instalación inicial (aperture-bootstrap)
 	@echo "=> Generando imagen de Bootstrap para Raspberry Pi 5..."
@@ -136,7 +146,7 @@ build-bootstrap: ## Genera la imagen SD de instalación inicial (aperture-bootst
 deploy-black-mesa: ## [INICIAL] Instala black-mesa (Pi Zero/3) vía nixos-anywhere. Uso: make deploy-black-mesa TARGET_IP=192.168.x.x
 	@echo "=> Instalación inicial de black-mesa en $(TARGET_IP)..."
 	git add -A
-	./scripts/deploy.sh $(TARGET_IP) .#black-mesa
+	./.test/scripts/deploy.sh $(TARGET_IP) .#black-mesa
 
 switch-black-mesa: ## [UPDATE] Actualiza black-mesa en ejecución vía nixos-rebuild. Uso: make switch-black-mesa TARGET_IP=192.168.x.x
 	@echo "=> Actualizando black-mesa en $(TARGET_IP)..."
@@ -149,7 +159,7 @@ switch-black-mesa: ## [UPDATE] Actualiza black-mesa en ejecución vía nixos-reb
 deploy-valve: ## [INICIAL] Instala valve (Pi 5) vía nixos-anywhere. Uso: make deploy-valve TARGET_IP=192.168.x.x
 	@echo "=> Instalación inicial de valve en $(TARGET_IP)..."
 	git add -A
-	./scripts/deploy.sh $(TARGET_IP) .#valve
+	./.test/scripts/deploy.sh $(TARGET_IP) .#valve
 
 switch-valve: ## [UPDATE] Actualiza valve en ejecución vía nixos-rebuild. Uso: make switch-valve TARGET_IP=192.168.x.x
 	@echo "=> Actualizando valve en $(TARGET_IP)..."
@@ -202,16 +212,16 @@ build-sd: ## Genera la imagen .img genérica (SD/USB) para un host Pi. Uso: make
 # =========================================================
 
 sops-common: ## Edita los secretos comunes (ej. WiFi, Tokens compartidos)
-	@echo "=> Abriendo media/secrets/common.yaml..."
-	sops media/secrets/common.yaml
+	@echo "=> Abriendo assets/secrets/common.yaml..."
+	sops assets/secrets/common.yaml
 
 sops-host: ## Edita los secretos de un host específico. Uso: make sops-host HOST=motherbase
 	@echo "=> Abriendo secretos de $(HOST)..."
-	sops media/secrets/hosts/$(HOST).yaml
+	sops assets/secrets/hosts/$(HOST).yaml
 
 sops-update: ## Actualiza las llaves criptográficas de todos los archivos SOPS (tras agregar un nuevo host/usuario)
 	@echo "=> Actualizando llaves en todos los secretos..."
-	find media/secrets -type f -name "*.yaml" -exec sops updatekeys -y {} \;
+	find assets/secrets -type f -name "*.yaml" -exec sops updatekeys -y {} \;
 
 # =========================================================
 # 🧹 MANTENIMIENTO Y QA

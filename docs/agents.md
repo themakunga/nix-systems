@@ -98,8 +98,8 @@ Actual memory use and model quality require inference checks on the target host.
 Validation without activation:
 
 ```sh
-nix eval --impure --json --file scripts/check-aperture-workspace.nix
-python3 scripts/check-agent-workspace.py /path/to/public-dotfiles
+nix eval --impure --json --file .test/tests/check-aperture-workspace.nix
+python3 .test/tests/check-agent-workspace.py /path/to/public-dotfiles
 python3 /path/to/public-dotfiles/agent/test_shared_workspace.py
 node --test /path/to/public-dotfiles/local-ai/tests/router.test.mjs
 python3 /path/to/public-dotfiles/local-ai/tests/native-router.py
@@ -141,8 +141,8 @@ review step.
 Validation without activation:
 
 ```sh
-nix eval --impure --json --file scripts/check-aperture-agents.nix
-python3 scripts/check-agent-auth.py
+nix eval --impure --json --file .test/tests/check-aperture-agents.nix
+python3 .test/tests/check-agent-auth.py
 ```
 
 ## Español

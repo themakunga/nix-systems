@@ -7,5 +7,5 @@ version: 2
 paths-ignore:
   - "public_keys.json"
   - ".sops.yaml"
-  - "modules/hosts/linux/raspberry-pi/aperture-science-bootstrap.nix"
-  - "modules/hosts/linux/x86_64/linux-bootstrap.nix"
+  - "hosts/nixos_aarch64/aperture-science-bootstrap.nix"
+  - "hosts/nixos_x86/linux-bootstrap.nix"

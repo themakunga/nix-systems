@@ -30,7 +30,7 @@ jobs:
       - name: Load private-input SSH key
         env:
           CI_SSH_KEY_BASE64: ${{ secrets.SECRETS_REPO_SSH_KEY_BASE64 }}
-        run: bash scripts/setup-ci-ssh.sh
+        run: bash .test/scripts/setup-ci-ssh.sh
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GH_TOKEN_SECRETS }}

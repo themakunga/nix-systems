@@ -35,7 +35,7 @@ is added only when `sops.useSystemdActivation` enables that unit.
 Check both SOPS activation modes without starting containers or switching the host:
 
 ```sh
-nix eval --impure --json --file scripts/check-umami-systemd.nix
+nix eval --impure --json --file .test/tests/check-umami-systemd.nix
 ```
 
 This declaration requires host activation before the URL is available. After activation,
