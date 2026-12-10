@@ -98,6 +98,9 @@ _: {
         run_as_user ln -sfn "$WIKI_DIR/agents/SOUL.md" "$USER_HOME/.codex/AGENTS.md"
         ${lib.optionalString (builtins.any (name: config.my.apps.${name}.enable or false) ["codex" "claude-code" "opencode" "gemini-cli"]) ''
         if [ -d "$WIKI_DIR/stow/codex" ]; then
+          if [ -L "$USER_HOME/.local/bin" ] && [ "$USER_HOME/.local/bin" -ef "$USER_HOME/.public-dotfiles/local-ai/.local/bin" ]; then
+            run_as_user ${pkgs.stow}/bin/stow --restow --no-folding --dir "$USER_HOME/.public-dotfiles" --target "$USER_HOME" local-ai || exit 1
+          fi
           run_as_user ${pkgs.stow}/bin/stow --no-folding --dir "$WIKI_DIR/stow" --target "$USER_HOME" codex || exit 1
         else
           echo "Shared journal configuration is missing from $WIKI_DIR/stow/codex" >&2

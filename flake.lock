@@ -787,11 +787,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1795615742,
-        "narHash": "sha256-l0lkvcSKZdtK0cStP3kjjbO1kAi0EzIlyJtwYcv5+AU=",
+        "lastModified": 1796871383,
+        "narHash": "sha256-CfYMxDg23grVbU0G2uzDlzbvMDxj1+oBnORKdDP45Cg=",
         "ref": "refs/heads/main",
-        "rev": "527f92b396473f5f58f0166f12cd93b3d7e7a7e0",
-        "revCount": 189,
+        "rev": "765cbb87629808a3d4d7313a2e7d6d5d54293f67",
+        "revCount": 192,
         "type": "git",
         "url": "ssh://git@github.com/TheMakunga/.secrets.git"
       },

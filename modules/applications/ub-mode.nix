@@ -42,7 +42,7 @@
       '';
     in {
       system.activationScripts.seedUbMode = {
-        deps = ["users" "seedCodingAgents"];
+        deps = ["users"] ++ lib.optional (config.my.apps.coding-agents.enable or false) "seedCodingAgents";
         text = lib.concatMapStringsSep "\n" seed targets;
       };
     };
