@@ -9,8 +9,8 @@
 Configuration: `my.agentWiki.enable`, `my.agentWiki.autoSync.enable`.
 
 The shared vault beneath `~/.vaults/` supplies agent instructions
-and the standalone GLaDOS skill. Activation registers configured hooks for Codex,
-Claude Code and Hermes, reporting `OK: GLaDOS <agent>` on success instead of full JSON.
+and the standalone GLaDOS skill. Activation registers configured hooks for Codex and
+Claude Code, reporting `OK: GLaDOS <agent>` on success instead of full JSON.
 Hook registration and voice authorization are separate; existing runtime permissions
 still apply. Optional vault synchronization defaults to a 300-second interval.
 
@@ -69,9 +69,8 @@ retain their existing approval policy; managed restrictions still apply.
 ### Shared skills and journal for every runtime
 
 `applicationModules.ai` imports the shared workspace setup automatically. It
-covers the primary and additional agent users on both Macs and Aperture, including
-Aperture's existing glados/zeroclaw and legacy hermes service accounts. The setup
-runs after the shared vault and public dotfiles are ready. It reuses the pinned
+covers the primary and configured additional agent users. The setup runs after
+the shared vault and public dotfiles are ready. It reuses the pinned
 portable skill catalog, ub-mode, the local capability skills and the shared
 GLaDOS/journal skills. Each native skill directory links to `~/.agents/skills`.
 Existing canonical overrides win; conflicting runtime copies are preserved in
@@ -80,7 +79,7 @@ remain native and are not made portable by copying instructions.
 
 Every runtime uses the same journal upstream beneath its user's `~/.vaults/`.
 The setup validates an existing selected repository, preserves tracked/shared
-configuration and writes host paths and all seven agent names into the runtime's
+configuration and writes host paths and the supported agent names into the runtime's
 local `~/.config/obsidian-journal/config.toml`. New configurations use the
 installed obsidian-journal skill's own template. The shared dispatcher and SOUL
 links are installed for every user; the mandatory workflow is documented in
@@ -108,30 +107,31 @@ python3 /path/to/public-dotfiles/local-ai/tests/native-router.py
 
 ### Aperture Science
 
-The host bundle imports `applicationModules.ai`, `coding-agents`, `github-cli` and
-`hermes`. Wheatley and Nicolas receive Codex, Claude Code, Gemini CLI and native
-Hermes, plus btop, htop, glab, newsboat and glow. The `ub-mode` application module installs
+The host bundle imports `applicationModules.ai` and `github-cli`. It enables
+OpenCode and installs btop, htop, glab, newsboat and glow for Nicolas.
+The `ub-mode` application module installs
 the pinned skill for the interactive agents and the Crapper, Dryer, Mutator and
 UML Viewer commands. Existing skill installations are preserved. UML Viewer's
 pinned Maven dependencies populate the user cache on first run; its upstream
-Grok/Terminal.app GUI integration is not verified on Linux. ZeroClaw retains its dedicated
-GLaDOS account and local Ollama service.
+Grok/Terminal.app GUI integration is not verified on Linux.
 
-GitHub and Codex credentials are encrypted in the private secrets repository with
+### Optional coding-agent authentication
+
+The `coding-agents` module seeds credentials when enabled alongside Codex,
+Claude Code and Gemini CLI. GitHub and Codex credentials are encrypted with
 Aperture and administrator recipients, excluding CI. Runtime SOPS files are
 readable only by root and the interactive users' private group. Codex authentication
 is seeded into each user's writable `~/.codex/auth.json` with mode 0600; later
 activations preserve refreshed credentials. A copied OAuth session can require
-fresh per-host login after server-side expiration or refresh-token rotation. Gemini and Hermes use the existing
-Gemini secret through a private runtime environment.
+fresh per-host login after server-side expiration or refresh-token rotation. Gemini uses its existing
+secret through the private login environment.
 
 Each interactive user receives a separate `~/.vaults/amgmt` checkout over HTTPS.
 The Git credential helper reads the runtime token; no token is placed in the Git
 URL or repository configuration. GitHub CLI settings are seeded from
 `public-dotfiles/gh/config.aperture-science.yml` into `~/.config/gh/config.yml`,
-using HTTPS and the system Git credential helper. Public Hermes settings come from
-`public-dotfiles/hermes/config.aperture-science.yaml` and are seeded into
-`~/.hermes/config.yaml`. Claude Code still requires its own account login.
+using HTTPS and the system Git credential helper. Claude Code still requires
+its own account login.
 
 After publication, merge the public configuration through `develop` to `main`
 before the owner activates the Nix change. A fresh login applies new group
@@ -148,6 +148,6 @@ python3 scripts/check-agent-auth.py
 ## Español
 
 `my.agentWiki.enable` conecta el vault de `~/.vaults/` y sus instrucciones.
-La integración de Codex, Claude Code y Hermes muestra una línea OK por agente.
+La integración de Codex y Claude Code muestra una línea OK por agente.
 Registrar hooks no concede autorización de voz. `my.agentWiki.autoSync.enable`
 controla la sincronización periódica; el intervalo predeterminado es 300 segundos.

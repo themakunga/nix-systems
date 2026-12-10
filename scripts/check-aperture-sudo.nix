@@ -10,7 +10,5 @@ let
 in
   assert cfg.security.sudo.enable;
   assert !cfg.security.sudo.wheelNeedsPassword;
-  assert cfg.my.userProfiles.wheatley.isAdmin;
-  assert builtins.elem "wheel" cfg.users.users.wheatley.extraGroups;
   assert builtins.elem "wheel" cfg.users.users.nicolas.extraGroups;
-  assert builtins.all (user: !(builtins.elem "wheel" cfg.users.users.${user}.extraGroups)) ["glados" "hermes"]; {wheatleyPasswordlessSudo = true;}
+  assert !(builtins.elem "wheel" (cfg.users.users.glados.extraGroups or [])); {nicolasPasswordlessSudo = true;}

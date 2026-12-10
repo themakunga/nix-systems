@@ -32,8 +32,8 @@
         commands = ''
           set -eu
           umask 077
-          mkdir -p "${home}/.codex" "${home}/.hermes" "${home}/.gemini" "${home}/.config/gh"
-          chmod 700 "${home}/.codex" "${home}/.hermes" "${home}/.gemini" "${home}/.config/gh"
+          mkdir -p "${home}/.codex" "${home}/.gemini" "${home}/.config/gh"
+          chmod 700 "${home}/.codex" "${home}/.gemini" "${home}/.config/gh"
           if [ ! -e "${home}/.config/gh/config.yml" ] && [ ! -L "${home}/.config/gh/config.yml" ]; then
             install -m 600 "${home}/.public-dotfiles/gh/config.aperture-science.yml" "${home}/.config/gh/config.yml"
           fi
@@ -41,10 +41,6 @@
           if [ ! -e "${home}/.codex/auth.json" ] && [ ! -L "${home}/.codex/auth.json" ]; then
             install -m 600 ${config.sops.secrets.codex-auth.path} "${home}/.codex/auth.json"
           fi
-          if [ ! -e "${home}/.hermes/config.yaml" ] && [ ! -L "${home}/.hermes/config.yaml" ]; then
-            install -m 600 "${home}/.public-dotfiles/hermes/config.aperture-science.yaml" "${home}/.hermes/config.yaml"
-          fi
-          ln -sfn ${config.sops.templates."coding-agents-env".path} "${home}/.hermes/.env"
         '';
       in ''
         /run/wrappers/bin/sudo -H -u ${lib.escapeShellArg target.user} ${pkgs.runtimeShell} -c ${lib.escapeShellArg commands}
@@ -82,14 +78,6 @@
           group = "coding-agents";
           mode = "0440";
         };
-      };
-      sops.templates."coding-agents-env" = {
-        owner = "root";
-        group = "coding-agents";
-        mode = "0440";
-        content = ''
-          GEMINI_API_KEY=${config.sops.placeholder.${geminiSecret}}
-        '';
       };
       environment.interactiveShellInit = ''
         if [ -r ${config.sops.secrets.${geminiSecret}.path} ]; then

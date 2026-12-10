@@ -120,13 +120,6 @@ _: {
           run_as_user install -m 600 "$USER_HOME/.public-dotfiles/local-ai/templates/gemini-settings.json" "$USER_HOME/.gemini/settings.json"
         fi
       ''}
-        ${lib.optionalString (config.my.apps.coding-agents.enable or false) ''
-        for identity in .hermes/SOUL.md; do
-          if [ -d "$USER_HOME/$(dirname "$identity")" ]; then
-            run_as_user ln -sfn "$WIKI_DIR/agents/SOUL.md" "$USER_HOME/$identity"
-          fi
-        done
-      ''}
         run_as_user ln -sfn "$WIKI_DIR/hooks" "$USER_HOME/.claude/scripts"
         run_as_user ln -sfn "$WIKI_DIR/claude/commands" "$USER_HOME/.claude/commands"
         run_as_user ln -sfn "$WIKI_DIR/codex/hooks.json" "$USER_HOME/.codex/hooks.json"
@@ -135,7 +128,7 @@ _: {
         if [ -f "$WIKI_DIR/.glados.config.yaml" ] && [ -x /run/current-system/sw/bin/glados-agent ]; then
           run_as_user mkdir -p "$USER_HOME/.local/bin" "$USER_HOME/.agents/skills"
           run_as_user ln -sfn /run/current-system/sw/bin/glados-agent "$USER_HOME/.local/bin/glados-agent"
-          for agent_home in .agents .claude .hermes .gemini .openclaw .zeroclaw; do
+          for agent_home in .agents .claude .gemini .openclaw .zeroclaw; do
             skill_link="$USER_HOME/$agent_home/skills/glados"
             if [ ! -d "$USER_HOME/$agent_home" ]; then
               continue
@@ -147,7 +140,7 @@ _: {
               run_as_user ln -s "$WIKI_DIR/skills/agent-glados" "$skill_link"
             fi
           done
-          for agent in codex claude-code hermes; do
+          for agent in codex claude-code; do
             # The activation PATH is minimal; integrate.py resolves glados-agent with shutil.which.
             if integration_output=$(run_as_user env PATH="/run/current-system/sw/bin:$USER_HOME/.local/bin:$PATH" \
               ${pkgs.python3.withPackages (ps: [ps.pyyaml ps.jsonschema])}/bin/python3 \

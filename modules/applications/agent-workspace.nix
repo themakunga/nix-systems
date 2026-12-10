@@ -13,7 +13,7 @@ _: {
   }: let
     enabled =
       builtins.any (name: config.my.apps.${name}.enable or false)
-      ["codex" "claude-code" "opencode" "gemini-cli" "hermes" "agent-workspace"];
+      ["codex" "claude-code" "opencode" "gemini-cli" "agent-workspace"];
     isDarwin = options ? launchd;
     user = config.my.dotfiles.user;
     home =
@@ -31,12 +31,6 @@ _: {
         {
           user = "glados";
           home = config.users.users.glados.home;
-        }
-      ]
-      ++ lib.optionals (!isDarwin && config.users.users ? hermes) [
-        {
-          user = "hermes";
-          home = config.users.users.hermes.home;
         }
       ]);
     skills = pkgs.callPackage ../../packages/agent-skills/package.nix {};
@@ -89,8 +83,7 @@ _: {
             deps =
               ["users" "setupSecrets" "stowDotfiles" "agent-wiki-setup"]
               ++ lib.optional (config.my.apps.ub-mode.enable or false) "seedUbMode"
-              ++ lib.optional (config.system.activationScripts ? glados-agent-dotfiles) "glados-agent-dotfiles"
-              ++ lib.optional (config.system.activationScripts ? hermes-setup) "hermes-setup";
+              ++ lib.optional (config.system.activationScripts ? glados-agent-dotfiles) "glados-agent-dotfiles";
             text = script;
           };
         };

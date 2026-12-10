@@ -12,7 +12,18 @@ root = Path(__file__).resolve().parents[1]
 expression = r'''
 let
   f = builtins.getFlake ROOT;
-  config = f.nixosConfigurations.aperture-science.config;
+  base = f.nixosConfigurations.aperture-science.config;
+  additionalUsers = [{user = "wheatley"; home = "/opt/wheatley";}];
+  config = base // {
+    my = base.my // {
+      dotfiles = base.my.dotfiles // {inherit additionalUsers;};
+      agentWiki = base.my.agentWiki // {inherit additionalUsers;};
+      apps = base.my.apps // {codex.enable = true; gemini-cli.enable = true;};
+    };
+    sops = base.sops // {
+      secrets = base.sops.secrets // {codex-auth.path = "/run/secrets/codex-auth";};
+    };
+  };
   pkgs = f.inputs.nixpkgs.legacyPackages.${builtins.currentSystem};
   spec = (import (ROOT + "/modules/applications/coding-agents.nix") {
     inherit (f) inputs;
@@ -27,7 +38,7 @@ let
   wiki = wikiModule {inherit config pkgs; inherit (pkgs) lib;};
   otherWiki = wikiModule {
     inherit pkgs; inherit (pkgs) lib;
-    config = config // {my = config.my // {apps = config.my.apps // {coding-agents.enable = false; gemini-cli.enable = false;};};};
+    config = config // {my = config.my // {apps = config.my.apps // {gemini-cli.enable = false;};};};
   };
 in {
   wiki = wiki.config.content.system.activationScripts.postActivation.text.content;
@@ -36,7 +47,6 @@ in {
   token = config.sops.secrets."applications/gh/token".path;
   seed = module.system.activationScripts.seedCodingAgents.text;
   auth = config.sops.secrets.codex-auth.path;
-  env = config.sops.templates."coding-agents-env".path;
 }
 '''.replace('ROOT', json.dumps(str(root)))
 output = json.loads(subprocess.check_output(
@@ -48,11 +58,9 @@ with tempfile.TemporaryDirectory(prefix='agent-auth-') as temporary:
     sudo.chmod(0o755)
     auth = directory / 'secret-auth'
     auth.write_text('{"test": "initial"}\n')
-    environment = directory / 'secret-env'
-    environment.write_text('GEMINI_API_KEY=test-only\n')
     skill_seed = output['skillSeed'].replace('/run/wrappers/bin/sudo', str(sudo))
     script = output['seed'].replace('/run/wrappers/bin/sudo', str(sudo))
-    script = script.replace(output['auth'], str(auth)).replace(output['env'], str(environment))
+    script = script.replace(output['auth'], str(auth))
     other_wiki = output['otherWiki'].replace(output['token'], str(auth))
     other_wiki = re.sub(r'run_as_user\(\) \{[^\n]+\}', 'run_as_user() { env HOME="$USER_HOME" "$@"; }', other_wiki)
     wiki = output['wiki'].replace(output['token'], str(auth))
@@ -83,9 +91,6 @@ with tempfile.TemporaryDirectory(prefix='agent-auth-') as temporary:
         wiki = wiki.replace(original, str(home))
         other_wiki = other_wiki.replace(original, str(home))
         skill_seed = skill_seed.replace(original, str(home))
-        source = home / '.public-dotfiles/hermes/config.aperture-science.yaml'
-        source.parent.mkdir(parents=True)
-        source.write_text('model:\n  provider: gemini\n')
         gh_source = home / '.public-dotfiles/gh/config.aperture-science.yml'
         gh_source.parent.mkdir(parents=True)
         gh_source.write_text('git_protocol: https\n')
@@ -124,19 +129,15 @@ with tempfile.TemporaryDirectory(prefix='agent-auth-') as temporary:
         assert (home / '.codex/rules/journal.rules').resolve() == repository / 'stow/codex/.codex/rules/journal.rules'
         assert (home / '.local/bin/journal-maintenance').resolve() == repository / 'stow/codex/.local/bin/journal-maintenance'
         assert (home / '.codex/rules/default.rules').read_text() == '# Local rules preserved\n'
-        assert (home / '.hermes/.env').resolve() == environment
-        assert (home / '.hermes/SOUL.md').read_text() == 'Test identity\n'
         assert (home / '.gemini/GEMINI.md').read_text() == 'Test identity\n'
         gemini_settings = home / '.gemini/settings.json'
         assert json.loads(gemini_settings.read_text())['context']['fileName'] == ['AGENTS.md', 'GEMINI.md']
         assert gemini_settings.stat().st_mode & 0o777 == 0o600
         gemini_settings.write_text('{"local":"preserved"}\n')
         destination.write_text('{"test": "refreshed"}\n')
-        (home / '.hermes/config.yaml').write_text('local: preserved\n')
     activate()
     for home in homes:
         assert (home / '.codex/auth.json').read_text() == '{"test": "refreshed"}\n'
-        assert (home / '.hermes/config.yaml').read_text() == 'local: preserved\n'
         assert (home / '.config/gh/config.yml').read_text() == 'local: preserved\n'
         assert (home / '.gemini/settings.json').read_text() == '{"local":"preserved"}\n'
     # A missing symlink target must not cause credential restoration over a runtime link.
@@ -146,14 +147,12 @@ with tempfile.TemporaryDirectory(prefix='agent-auth-') as temporary:
     activate()
     assert destination.is_symlink() and not destination.exists()
     for home in homes:
-        for identity in ['.hermes/SOUL.md', '.gemini/GEMINI.md']:
-            path = home / identity
-            path.unlink()
-            path.write_text('Other host identity preserved\n')
+        identity = home / '.gemini/GEMINI.md'
+        identity.unlink()
+        identity.write_text('Other host identity preserved\n')
     subprocess.run(['bash', '-eu', '-c', other_wiki], check=True, env=env, capture_output=True)
     for home in homes:
-        for identity in ['.hermes/SOUL.md', '.gemini/GEMINI.md']:
-            assert (home / identity).read_text() == 'Other host identity preserved\n'
+        assert (home / '.gemini/GEMINI.md').read_text() == 'Other host identity preserved\n'
         # Codex instructions must not depend on unrelated hook installation.
         (home / '.codex/AGENTS.md').unlink()
         shutil.rmtree(home / '.vaults/amgmt/hooks')

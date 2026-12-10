@@ -83,12 +83,6 @@
     globalprotect-openconnect.url = "github:yuezk/GlobalProtect-openconnect";
 
     lazyjira.url = "github:textfuel/lazyjira";
-
-    hermes-agent = {
-      url = "github:NousResearch/hermes-agent";
-      # shortcut: Hermes needs patchelf 0.19.2 until its upstream patch is version-guarded.
-      inputs.nixpkgs.url = "github:NixOS/nixpkgs/f9a75f41be3a74eab55d3a7679d34ad6cc0da977";
-    };
   };
 
   outputs = inputs: let

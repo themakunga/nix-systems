@@ -57,7 +57,7 @@ in {
         fi
       '';
     in {
-      # Solo aplica en Darwin; en Linux Obsidian corre en el container Hermes
+      # Use the Obsidian app bundle on Darwin.
       system.activationScripts =
         if isDarwin
         then {postActivation.text = setupScript;}

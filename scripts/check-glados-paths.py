@@ -11,7 +11,7 @@ import tempfile
 root = Path(__file__).resolve().parents[1]
 module = (root / "modules/modules/common/agent-wiki.nix").read_text()
 loop = "for agent_home in " + module.split("for agent_home in ", 1)[1].split(
-    "          for agent in codex claude-code hermes;", 1
+    "          for agent in codex claude-code;", 1
 )[0]
 wrapper = Path(sys.argv[1]).resolve(strict=True)
 
@@ -25,11 +25,11 @@ with tempfile.TemporaryDirectory(prefix="glados paths ") as directory:
     legacy = vault / "skills/glados"
     foreign = home / "unrelated skill"
     foreign.mkdir()
-    for runtime in (".agents", ".claude", ".hermes", ".gemini", ".openclaw"):
+    for runtime in (".agents", ".claude", ".gemini", ".openclaw"):
         (home / runtime / "skills").mkdir(parents=True)
     managed = home / ".agents/skills/glados"
     managed.symlink_to(legacy)
-    (home / ".hermes/skills/glados").symlink_to(foreign)
+    (home / ".claude/skills/glados").symlink_to(foreign)
     (home / ".gemini/skills/glados").symlink_to(home / "missing unrelated skill")
     (home / ".openclaw/skills/glados").mkdir()
     environment = dict(os.environ, HOME=str(home), USER_HOME=str(home), WIKI_DIR=str(vault))
@@ -42,8 +42,7 @@ with tempfile.TemporaryDirectory(prefix="glados paths ") as directory:
             subprocess.run(["bash", "-c", 'run_as_user() { "$@"; }\n' + loop],
                            env=environment, check=True)
             assert managed.readlink() == target
-            assert (home / ".claude/skills/glados").readlink() == target
-            assert (home / ".hermes/skills/glados").readlink() == foreign
+            assert (home / ".claude/skills/glados").readlink() == foreign
             assert (home / ".gemini/skills/glados").readlink() == home / "missing unrelated skill"
             assert not (home / ".openclaw/skills/glados").is_symlink()
             assert not (home / ".zeroclaw").exists()

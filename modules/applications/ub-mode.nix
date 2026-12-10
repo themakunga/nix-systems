@@ -29,7 +29,7 @@
       seed = target: let
         commands = ''
           set -eu
-          for runtime in .agents .claude .hermes .gemini; do
+          for runtime in .agents .claude .gemini; do
             mkdir -p "${target.home}/$runtime/skills"
             destination="${target.home}/$runtime/skills/ub-mode"
             if [ ! -e "$destination" ] && [ ! -L "$destination" ]; then
