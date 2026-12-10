@@ -26,7 +26,7 @@ class CISecretHandlingTests(unittest.TestCase):
                 self.assertIn('setup-ci-ssh.sh', job)
                 self.assertIn("if: always() && env.SSH_AGENT_PID != ''", job)
                 self.assertIn('run: ssh-agent -k >/dev/null', job)
-        self.assertEqual(jobs, 8)
+        self.assertEqual(jobs, 9)
 
     def test_prerelease_collector_accepts_only_valid_tags(self):
         with tempfile.TemporaryDirectory() as directory:
