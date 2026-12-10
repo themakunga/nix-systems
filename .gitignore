@@ -162,3 +162,7 @@ secrets/
 *.rar
 *.7z
 *.iso
+
+# Python test coverage
+/.coverage
+/.coverage.*

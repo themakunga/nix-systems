@@ -13,10 +13,10 @@ on:
   pull_request:
     paths:
       - .github/workflows/release.yaml
-      - scripts/release_version.py
-      - scripts/collect-release-artifacts.sh
-      - scripts/publish-release.sh
-      - tests/test_release_pipeline.py
+      - .test/scripts/release_version.py
+      - .test/scripts/collect-release-artifacts.sh
+      - .test/scripts/publish-release.sh
+      - .test/tests/test_release_pipeline.py
 permissions:
   contents: read
 concurrency:
@@ -36,7 +36,7 @@ jobs:
         with:
           ref: ${{ github.event_name == 'schedule' && 'refs/heads/main' || github.sha }}
       - name: Check release planning and publication
-        run: python3 -m unittest discover -s tests -p test_release_pipeline.py
+        run: python3 -m unittest discover -s .test/tests -p test_release_pipeline.py
   version:
     name: Plan release from main
     if: github.event_name != 'pull_request'
@@ -61,7 +61,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          python3 scripts/release_version.py "$BUMP_TYPE" > release-plan.json
+          python3 .test/scripts/release_version.py "$BUMP_TYPE" > release-plan.json
           version=$(jq -r .version release-plan.json)
           changed=$(jq -r .changed release-plan.json)
           previous=$(gh release list --exclude-drafts --exclude-pre-releases --limit 1 \
@@ -96,7 +96,7 @@ jobs:
       - name: Load private-input SSH key
         env:
           CI_SSH_KEY_BASE64: ${{ secrets.SECRETS_REPO_SSH_KEY_BASE64 }}
-        run: bash source/scripts/setup-ci-ssh.sh
+        run: bash source/.test/scripts/setup-ci-ssh.sh
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GH_TOKEN_SECRETS }}
@@ -117,7 +117,7 @@ jobs:
           echo "=> Building aperture-bootstrap SD image on $(uname -m)..."
           OUT=$(nix build .#nixosConfigurations.aperture-bootstrap.config.system.build.sdImage \
             --no-link --print-out-paths)
-          bash scripts/collect-release-artifacts.sh rpi "$OUT/sd-image" \
+          bash .test/scripts/collect-release-artifacts.sh rpi "$OUT/sd-image" \
             "${{ needs.version.outputs.version }}" output
           ls -lh output/
       - uses: actions/upload-artifact@v7
@@ -144,7 +144,7 @@ jobs:
       - name: Load private-input SSH key
         env:
           CI_SSH_KEY_BASE64: ${{ secrets.SECRETS_REPO_SSH_KEY_BASE64 }}
-        run: bash source/scripts/setup-ci-ssh.sh
+        run: bash source/.test/scripts/setup-ci-ssh.sh
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GH_TOKEN_SECRETS }}
@@ -164,7 +164,7 @@ jobs:
           echo "=> Building linux-bootstrap ISO on $(uname -m)..."
           OUT=$(nix build .#nixosConfigurations.linux-bootstrap.config.system.build.isoImage \
             --no-link --print-out-paths)
-          bash scripts/collect-release-artifacts.sh linux "$OUT/iso" \
+          bash .test/scripts/collect-release-artifacts.sh linux "$OUT/iso" \
             "${{ needs.version.outputs.version }}" output
           ls -lh output/
       - uses: actions/upload-artifact@v7
@@ -201,4 +201,4 @@ jobs:
           VERSION: ${{ needs.version.outputs.version }}
           RELEASE_SHA: ${{ needs.version.outputs.sha }}
           PREVIOUS_TAG: ${{ needs.version.outputs.previous }}
-        run: bash scripts/publish-release.sh
+        run: bash .test/scripts/publish-release.sh

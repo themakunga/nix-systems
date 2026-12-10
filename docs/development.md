@@ -13,16 +13,24 @@ To enter the development environment with all required tools (`alejandra`,
 nix develop
 ```
 
-This devshell automatically loads the necessary dependencies. Before committing
-any changes, you can manually run the formatting and linting hooks using:
+`develop.nix` defines the shared tool list. Use `nix develop` or `nix-shell`
+for the pinned flake environment, or `devenv shell` to use the same tool list
+with the Cachix configuration in `devenv.nix`. Run the checks with:
 
 ```bash
 pre-commit run --all-files
 ```
 
+### Repository checks
+
+Run `make test` for the unit suite or `make coverage` in the development shell
+for Python statement coverage, including subprocesses. Nix module evaluation
+and shell fixtures are verified separately. The `pre-push` hook runs coverage,
+validates host assignments, and checks that the README host tree is current.
+
 ### Private CI inputs
 
-Workflows pass the base64 SSH secret only to `scripts/setup-ci-ssh.sh`. The helper
+Workflows pass the base64 SSH secret only to `.test/scripts/setup-ci-ssh.sh`. The helper
 loads it through stdin into an ephemeral SSH agent and exports only `SSH_AUTH_SOCK`
 and `SSH_AGENT_PID`; it never writes the decoded private key to a file or job environment.
 An always-run cleanup step stops the agent. Do not enable shell tracing around secret handling.
@@ -30,7 +38,7 @@ An always-run cleanup step stops the agent. Do not enable shell tracing around s
 Run the regression checks without using production credentials:
 
 ```sh
-python3 -m unittest discover -s tests -p test_ci_secret_handling.py
+python3 -m unittest discover -s .test/tests -p test_ci_secret_handling.py
 actionlint .github/workflows/*.yaml
 ```
 
@@ -74,7 +82,7 @@ formato, evaluación y dry-runs de los seis hosts Linux; seguridad se ejecuta ap
 ### Advertencias y dotfiles
 
 ```bash
-python3 scripts/check-dotfiles.py ~/.public-dotfiles
+python3 .test/tests/check-dotfiles.py ~/.public-dotfiles
 nix flake check --no-build --all-systems --no-write-lock-file
 ```
 
@@ -85,8 +93,7 @@ cuando exista la carpeta correspondiente en el repositorio público.
 
 Pendiente: `aperture-bootstrap` y `valve` conservan el initrd clásico por el fallo
 de arranque documentado en `sd-image-rpi5.nix`. Su migración a systemd requiere
-una prueba de arranque en Raspberry Pi 5; la comprobación mantiene visible esa
-advertencia y devuelve un estado de fallo mientras siga pendiente.
+una prueba de arranque en Raspberry Pi 5.
 
 Los mensajes de Git sobre cambios sin commit y los de Nix sobre outputs propios
 (`applicationModules`, `bundle`, etc.) son informativos. La advertencia de

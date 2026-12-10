@@ -1,0 +1,6 @@
+[run]
+source = .test/scripts
+patch = subprocess
+
+[report]
+show_missing = True

@@ -137,7 +137,7 @@ jobs:
       - name: Load private-input SSH key
         env:
           CI_SSH_KEY_BASE64: ${{ secrets.SECRETS_REPO_SSH_KEY_BASE64 }}
-        run: bash scripts/setup-ci-ssh.sh
+        run: bash .test/scripts/setup-ci-ssh.sh
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GH_TOKEN_SECRETS }}
@@ -158,7 +158,7 @@ jobs:
           echo "=> Building aperture-bootstrap on $(uname -m)..."
           OUT=$(nix build .#nixosConfigurations.aperture-bootstrap.config.system.build.sdImage \
             --no-link --print-out-paths)
-          bash scripts/collect-release-artifacts.sh rpi "$OUT/sd-image" "$TAG" output
+          bash .test/scripts/collect-release-artifacts.sh rpi "$OUT/sd-image" "$TAG" output
           ls -lh output/
       - uses: actions/upload-artifact@v7
         with:
@@ -182,7 +182,7 @@ jobs:
       - name: Load private-input SSH key
         env:
           CI_SSH_KEY_BASE64: ${{ secrets.SECRETS_REPO_SSH_KEY_BASE64 }}
-        run: bash scripts/setup-ci-ssh.sh
+        run: bash .test/scripts/setup-ci-ssh.sh
       - uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GH_TOKEN_SECRETS }}
@@ -202,7 +202,7 @@ jobs:
           echo "=> Building linux-bootstrap on $(uname -m)..."
           OUT=$(nix build .#nixosConfigurations.linux-bootstrap.config.system.build.isoImage \
             --no-link --print-out-paths)
-          bash scripts/collect-release-artifacts.sh linux "$OUT/iso" "$TAG" output
+          bash .test/scripts/collect-release-artifacts.sh linux "$OUT/iso" "$TAG" output
           ls -lh output/
       - uses: actions/upload-artifact@v7
         with:

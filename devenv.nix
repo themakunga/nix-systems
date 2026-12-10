@@ -8,7 +8,9 @@
 # Path: ./devenv.nix
 # Description: Módulo de configuración para la infraestructura.
 # =====================
-{
+{pkgs, ...}: {
+  inherit (import ./develop.nix {inherit pkgs;}) packages;
+
   cachix = {
     push = "themakunga";
     pull = ["themakunga"];
