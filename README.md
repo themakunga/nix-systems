@@ -15,9 +15,14 @@ devices, using NixOS, nix-darwin, flakes and SOPS.
 
 | Platform              | Hosts                                                                                 |
 | --------------------- | ------------------------------------------------------------------------------------- |
-| macOS / Apple Silicon | `kanagawa` (primary workstation), `outer-heaven` (secondary Mac)                      |
-| NixOS / x86_64        | `msf` (server/workstation), `motherbase` (home server), `steamdeck` (handheld)        |
-| NixOS / aarch64       | `aperture-science` (ARM node), `black-mesa` (PiKVM/uStreamer), `valve` (utility node) |
+| macOS / Apple Silicon | `kanagawa` (primary workstation) |
+| macOS / Apple Silicon | `outer-heaven` (secondary Mac) |
+| NixOS / x86_64 | `msf` (server/workstation) |
+| NixOS / x86_64 | `motherbase` (home server) |
+| NixOS / x86_64 | `steamdeck` (handheld) |
+| NixOS / aarch64 | `aperture-science` (ARM node) |
+| NixOS / aarch64 | `black-mesa` (PiKVM/uStreamer) |
+| NixOS / aarch64 | `valve` (utility node) |
 
 `lsp-dummy` is an internal configuration for language-server caching.
 
@@ -114,41 +119,283 @@ Homebrew casks and formulae appear in the host branch because nix-darwin install
 
 ```text
 kanagawa
-├── Host modules: applicationModules.cliamp, applicationModules.matcha, applicationModules.nlm, darwinModules.tiling,
-│   darwinModules.workstation-base, developmentModules.ios-terminal, profileModules.aws-credentials,
-│   profileModules.bbook, profileModules.company, profileModules.personal
+├── Host modules
+│   ├── applicationModules.cliamp
+│   ├── applicationModules.matcha
+│   ├── applicationModules.nlm
+│   ├── darwinModules.tiling
+│   ├── darwinModules.workstation-base
+│   ├── developmentModules.ios-terminal
+│   ├── profileModules.aws-credentials
+│   ├── profileModules.bbook
+│   ├── profileModules.company
+│   └── profileModules.personal
 ├── Host packages
-│   ├── Apps: beeptui, claude-code, cliamp, codex, gcloud, gemini-cli, ghostty, github-cli, glados-tts, halloy, handy,
-│   │   llama, matcha, nchat, neovim, nlm, obsidian, opencode, point-reader, qmk, tailscale-core, tailscale-gui,
-│   │   terminal-zsh, weechat, wezterm
-│   ├── Packages: SonyBridge, actionlint, aerospace, agnix-lsp, ai, ai-embed, ai-image, ai-model, ai-route, ai-server,
-│   │   ai-speak, ai-transcribe, ai-vision, alejandra, argocd, argocd-autopilot, audio-back, audio-desktop,
-│   │   audio-remote, avr-gcc-wrapper, avrdude, awscli2, bash-interactive, beeptui, black, brew, bun, bundler, cachix,
-│   │   cargo, cargo-audit, cargo-watch, cfn-lint, checkstyle, claude-code, cliamp, clippy, cocoapods, codex,
-│   │   cspell-language-server, curl, darwin-help, darwin-manpages, darwin-manual-html, darwin-option, darwin-rebuild,
-│   │   darwin-uninstaller, darwin-version, delve, deno, devenv, dfu-util, docker, docker-compose,
-│   │   docker-credential-helpers, duf, efm-langserver, eslint, fastfetch, fastlane, fd, ffmpeg, fzf, gama-tui, gawk,
-│   │   gcc-arm-embedded, gcc-wrapper, gdu, gemini-cli, gh, gh-dash, ghostscript, git, gitlab-ci-ls, glados-agent,
-│   │   glados-say, gnumake, gnupg, go, go-task, golangci-lint, google-cloud-sdk-565.0.0, google-java-format, gopls,
-│   │   gotools, gradle, groovy, groovy-language-server, imagemagick, ios-deploy, ios-sim, janitor, jdt-language-server,
-│   │   jq, k9s, kubectl, kubectx, kubernetes-helm, kustomize, lazydocker, lazygit, lazysql, llama-cpp, lua,
-│   │   lua-language-server, markitdown, matcha, maven, mpv-with-scripts, nchat, neovim, nix, nix-info,
-│   │   nix-zsh-completions, nixd, nlm, nodejs, npm-check-updates, oh-my-posh, opencode, opentofu, pandoc-cli, pinentry,
-│   │   pngpaste, pnpm, podman, podman-compose, poetry, point-reader, pre-commit, prettier, pulumi, pyright, python3,
-│   │   python3-3.13.18-env, qmk, rclone, ripgrep, rubocop, ruby, ruby-lsp, ruff, rust-analyzer, rustc, rustfmt, sops,
-│   │   ssm-session-manager-plugin, stow, stylua, swiftformat, swiftlint, switchaudio-osx, tailscale, taplo,
-│   │   terraform-ls, texinfo-interactive, texlive-2025-r78234-final-env, tflint, tfsec, tmux, tree-sitter, tuist,
-│   │   typescript, typescript-language-server, unzip, vscode-langservers-extracted, weather, weechat-bin-env, wget,
-│   │   wthrr, xcbeautify, xcodegen, xcodes, yaml-language-server, yamllint, yq-go, zsh, zstd, zulu-ca-jdk
-│   ├── Casks: beeper, chatgpt, claude, eqmac, ferdium, firefox, firefox@developer-edition, ghostty, halloy, handy,
-│   │   iterm2, obsidian, okta-verify, openlens, openlogi, reminders-menubar, tailscale-app, typora, wezterm, zen
-│   ├── Brews: espeak-ng, mas, xcode-build-server
+│   ├── Apps
+│   │   ├── beeptui
+│   │   ├── claude-code
+│   │   ├── cliamp
+│   │   ├── codex
+│   │   ├── gcloud
+│   │   ├── gemini-cli
+│   │   ├── ghostty
+│   │   ├── github-cli
+│   │   ├── glados-tts
+│   │   ├── halloy
+│   │   ├── handy
+│   │   ├── llama
+│   │   ├── matcha
+│   │   ├── nchat
+│   │   ├── neovim
+│   │   ├── nlm
+│   │   ├── obsidian
+│   │   ├── opencode
+│   │   ├── point-reader
+│   │   ├── qmk
+│   │   ├── tailscale-core
+│   │   ├── tailscale-gui
+│   │   ├── terminal-zsh
+│   │   ├── weechat
+│   │   └── wezterm
+│   ├── Packages
+│   │   ├── SonyBridge
+│   │   ├── actionlint
+│   │   ├── aerospace
+│   │   ├── agnix-lsp
+│   │   ├── ai
+│   │   ├── ai-embed
+│   │   ├── ai-image
+│   │   ├── ai-model
+│   │   ├── ai-route
+│   │   ├── ai-server
+│   │   ├── ai-speak
+│   │   ├── ai-transcribe
+│   │   ├── ai-vision
+│   │   ├── alejandra
+│   │   ├── argocd
+│   │   ├── argocd-autopilot
+│   │   ├── audio-back
+│   │   ├── audio-desktop
+│   │   ├── audio-remote
+│   │   ├── avr-gcc-wrapper
+│   │   ├── avrdude
+│   │   ├── awscli2
+│   │   ├── bash-interactive
+│   │   ├── beeptui
+│   │   ├── black
+│   │   ├── brew
+│   │   ├── bun
+│   │   ├── bundler
+│   │   ├── cachix
+│   │   ├── cargo
+│   │   ├── cargo-audit
+│   │   ├── cargo-watch
+│   │   ├── cfn-lint
+│   │   ├── checkstyle
+│   │   ├── claude-code
+│   │   ├── cliamp
+│   │   ├── clippy
+│   │   ├── cocoapods
+│   │   ├── codex
+│   │   ├── cspell-language-server
+│   │   ├── curl
+│   │   ├── darwin-help
+│   │   ├── darwin-manpages
+│   │   ├── darwin-manual-html
+│   │   ├── darwin-option
+│   │   ├── darwin-rebuild
+│   │   ├── darwin-uninstaller
+│   │   ├── darwin-version
+│   │   ├── delve
+│   │   ├── deno
+│   │   ├── devenv
+│   │   ├── dfu-util
+│   │   ├── docker
+│   │   ├── docker-compose
+│   │   ├── docker-credential-helpers
+│   │   ├── duf
+│   │   ├── efm-langserver
+│   │   ├── eslint
+│   │   ├── fastfetch
+│   │   ├── fastlane
+│   │   ├── fd
+│   │   ├── ffmpeg
+│   │   ├── fzf
+│   │   ├── gama-tui
+│   │   ├── gawk
+│   │   ├── gcc-arm-embedded
+│   │   ├── gcc-wrapper
+│   │   ├── gdu
+│   │   ├── gemini-cli
+│   │   ├── gh
+│   │   ├── gh-dash
+│   │   ├── ghostscript
+│   │   ├── git
+│   │   ├── gitlab-ci-ls
+│   │   ├── glados-agent
+│   │   ├── glados-say
+│   │   ├── gnumake
+│   │   ├── gnupg
+│   │   ├── go
+│   │   ├── go-task
+│   │   ├── golangci-lint
+│   │   ├── google-cloud-sdk-565.0.0
+│   │   ├── google-java-format
+│   │   ├── gopls
+│   │   ├── gotools
+│   │   ├── gradle
+│   │   ├── groovy
+│   │   ├── groovy-language-server
+│   │   ├── imagemagick
+│   │   ├── ios-deploy
+│   │   ├── ios-sim
+│   │   ├── janitor
+│   │   ├── jdt-language-server
+│   │   ├── jq
+│   │   ├── k9s
+│   │   ├── kubectl
+│   │   ├── kubectx
+│   │   ├── kubernetes-helm
+│   │   ├── kustomize
+│   │   ├── lazydocker
+│   │   ├── lazygit
+│   │   ├── lazysql
+│   │   ├── llama-cpp
+│   │   ├── lua
+│   │   ├── lua-language-server
+│   │   ├── markitdown
+│   │   ├── matcha
+│   │   ├── maven
+│   │   ├── mpv-with-scripts
+│   │   ├── nchat
+│   │   ├── neovim
+│   │   ├── nix
+│   │   ├── nix-info
+│   │   ├── nix-zsh-completions
+│   │   ├── nixd
+│   │   ├── nlm
+│   │   ├── nodejs
+│   │   ├── npm-check-updates
+│   │   ├── oh-my-posh
+│   │   ├── opencode
+│   │   ├── opentofu
+│   │   ├── pandoc-cli
+│   │   ├── pinentry
+│   │   ├── pngpaste
+│   │   ├── pnpm
+│   │   ├── podman
+│   │   ├── podman-compose
+│   │   ├── poetry
+│   │   ├── point-reader
+│   │   ├── pre-commit
+│   │   ├── prettier
+│   │   ├── pulumi
+│   │   ├── pyright
+│   │   ├── python3
+│   │   ├── python3-3.13.18-env
+│   │   ├── qmk
+│   │   ├── rclone
+│   │   ├── ripgrep
+│   │   ├── rubocop
+│   │   ├── ruby
+│   │   ├── ruby-lsp
+│   │   ├── ruff
+│   │   ├── rust-analyzer
+│   │   ├── rustc
+│   │   ├── rustfmt
+│   │   ├── sops
+│   │   ├── ssm-session-manager-plugin
+│   │   ├── stow
+│   │   ├── stylua
+│   │   ├── swiftformat
+│   │   ├── swiftlint
+│   │   ├── switchaudio-osx
+│   │   ├── tailscale
+│   │   ├── taplo
+│   │   ├── terraform-ls
+│   │   ├── texinfo-interactive
+│   │   ├── texlive-2025-r78234-final-env
+│   │   ├── tflint
+│   │   ├── tfsec
+│   │   ├── tmux
+│   │   ├── tree-sitter
+│   │   ├── tuist
+│   │   ├── typescript
+│   │   ├── typescript-language-server
+│   │   ├── unzip
+│   │   ├── vscode-langservers-extracted
+│   │   ├── weather
+│   │   ├── weechat-bin-env
+│   │   ├── wget
+│   │   ├── wthrr
+│   │   ├── xcbeautify
+│   │   ├── xcodegen
+│   │   ├── xcodes
+│   │   ├── yaml-language-server
+│   │   ├── yamllint
+│   │   ├── yq-go
+│   │   ├── zsh
+│   │   ├── zstd
+│   │   └── zulu-ca-jdk
+│   ├── Casks
+│   │   ├── beeper
+│   │   ├── chatgpt
+│   │   ├── claude
+│   │   ├── eqmac
+│   │   ├── ferdium
+│   │   ├── firefox
+│   │   ├── firefox@developer-edition
+│   │   ├── ghostty
+│   │   ├── halloy
+│   │   ├── handy
+│   │   ├── iterm2
+│   │   ├── obsidian
+│   │   ├── okta-verify
+│   │   ├── openlens
+│   │   ├── openlogi
+│   │   ├── reminders-menubar
+│   │   ├── tailscale-app
+│   │   ├── typora
+│   │   ├── wezterm
+│   │   └── zen
+│   ├── Brews
+│   │   ├── espeak-ng
+│   │   ├── mas
+│   │   └── xcode-build-server
 └── Users
     ├── nicolas
-    │   ├── Profiles: personal
-    │   ├── Apps: bat, cspell, firefox, firefox-developer-edition, glow, irssi, newsboat, wechat, yazi, zoxide
-    │   ├── Packages: bat, btop, cbonsai, cmatrix, ctop, fzf, glab, glow, gws-tui, htop, lynx, newsboat, nyancat, pipes,
-    │   │   tuxedo, typescript, yazi, zoxide
+    │   ├── Profiles
+    │   │   └── personal
+    │   ├── Apps
+    │   │   ├── bat
+    │   │   ├── cspell
+    │   │   ├── firefox
+    │   │   ├── firefox-developer-edition
+    │   │   ├── glow
+    │   │   ├── irssi
+    │   │   ├── newsboat
+    │   │   ├── wechat
+    │   │   ├── yazi
+    │   │   └── zoxide
+    │   ├── Packages
+    │   │   ├── bat
+    │   │   ├── btop
+    │   │   ├── cbonsai
+    │   │   ├── cmatrix
+    │   │   ├── ctop
+    │   │   ├── fzf
+    │   │   ├── glab
+    │   │   ├── glow
+    │   │   ├── gws-tui
+    │   │   ├── htop
+    │   │   ├── lynx
+    │   │   ├── newsboat
+    │   │   ├── nyancat
+    │   │   ├── pipes
+    │   │   ├── tuxedo
+    │   │   ├── typescript
+    │   │   ├── yazi
+    │   │   └── zoxide
 ```
 
 </details>
@@ -158,48 +405,296 @@ kanagawa
 
 ```text
 outer-heaven
-├── Host modules: applicationModules.cliamp, applicationModules.jira, applicationModules.matcha,
-│   applicationModules.ollama, applicationModules.tuifeed, commonModules.secret-dotfiles, commonModules.shared-secrets,
-│   darwinModules.bruno, darwinModules.dbeaver, darwinModules.linux-builder, darwinModules.tiling,
-│   darwinModules.workstation-base, profileModules.aws-credentials, profileModules.company, profileModules.grainger,
-│   profileModules.latam, profileModules.outer-heaven-workspaces, profileModules.thoughtworks, profileModules.work
+├── Host modules
+│   ├── applicationModules.cliamp
+│   ├── applicationModules.jira
+│   ├── applicationModules.matcha
+│   ├── applicationModules.ollama
+│   ├── applicationModules.tuifeed
+│   ├── commonModules.secret-dotfiles
+│   ├── commonModules.shared-secrets
+│   ├── darwinModules.bruno
+│   ├── darwinModules.dbeaver
+│   ├── darwinModules.linux-builder
+│   ├── darwinModules.tiling
+│   ├── darwinModules.workstation-base
+│   ├── profileModules.aws-credentials
+│   ├── profileModules.company
+│   ├── profileModules.grainger
+│   ├── profileModules.latam
+│   ├── profileModules.outer-heaven-workspaces
+│   ├── profileModules.thoughtworks
+│   └── profileModules.work
 ├── Host packages
-│   ├── Apps: beeptui, bruno, claude-code, cliamp, codex, dbeaver, gcloud, gemini-cli, ghostty, github-cli, glados-tts,
-│   │   halloy, handy, jira, matcha, nchat, neovim, obsidian, point-reader, qmk, tailscale-core, tailscale-gui,
-│   │   terminal-zsh, tuifeed, weechat, wezterm
-│   ├── Packages: SonyBridge, actionlint, aerospace, agnix-lsp, alejandra, argo-workflows, argocd, argocd-autopilot,
-│   │   audio-back, audio-desktop, audio-remote, avr-gcc-wrapper, avrdude, awscli2, bash-interactive, beeptui, black,
-│   │   brew, bun, bundler, cachix, cargo, cargo-audit, cargo-watch, cfn-lint, checkstyle, claude-code, cliamp, clippy,
-│   │   cocoapods, codex, cspell-language-server, curl, darwin-help, darwin-manpages, darwin-manual-html, darwin-option,
-│   │   darwin-rebuild, darwin-uninstaller, darwin-version, delve, deno, devenv, dfu-util, docker, docker-compose,
-│   │   docker-credential-helpers, duf, efm-langserver, eslint, fastfetch, fastlane, fd, ffmpeg, fzf, gama-tui, gawk,
-│   │   gcc-arm-embedded, gcc-wrapper, gdu, gemini-cli, gh, gh-dash, ghostscript, git, gitlab-ci-ls, glados-agent,
-│   │   glados-say, gnumake, gnupg, go, golangci-lint, google-cloud-sdk-565.0.0, google-java-format, gopls, gotools,
-│   │   gradle, groovy, groovy-language-server, imagemagick, janitor, jdt-language-server, jira-cli-go, jq, k9s,
-│   │   kubectl, kubectx, kubernetes-helm, kustomize, lazydocker, lazygit, lazyjira, lazysql, lua, lua-language-server,
-│   │   matcha, maven, mpv-with-scripts, nchat, neovim, nix, nix-info, nix-zsh-completions, nixd, nodejs,
-│   │   npm-check-updates, oh-my-posh, ollama, opentofu, pandoc-cli, pinentry, pngpaste, pnpm, podman, podman-compose,
-│   │   poetry, point-reader, pre-commit, prettier, pulumi, pyright, python3, python3-3.13.18-env, qmk, rclone, ripgrep,
-│   │   rubocop, ruby, ruby-lsp, ruff, rust-analyzer, rustc, rustfmt, sops, ssm-session-manager-plugin, stow, stylua,
-│   │   swiftformat, swiftlint, switchaudio-osx, tailscale, taplo, terminal-notifier, terraform-ls, texinfo-interactive,
-│   │   texlive-2025-r78234-final-env, tflint, tfsec, tmux, tree-sitter, tuifeed, tuist, typescript,
-│   │   typescript-language-server, unzip, vscode-langservers-extracted, weather, weechat-bin-env, wget, wthrr, xcodes,
-│   │   yaml-language-server, zsh, zstd, zulu-ca-jdk
-│   ├── Casks: beeper, bruno, chatgpt, claude, dbeaver-community, eqmac, ferdium, firefox, firefox@developer-edition,
-│   │   ghostty, google-chrome, halloy, handy, iterm2, miniconda, obsidian, okta-verify, openlens, openlogi,
-│   │   qmk-toolbox, reminders-menubar, tailscale-app, tigervnc, typora, wezterm, zen, zoom
-│   ├── Brews: espeak-ng, googleworkspace-cli, mas, xcode-build-server
+│   ├── Apps
+│   │   ├── beeptui
+│   │   ├── bruno
+│   │   ├── claude-code
+│   │   ├── cliamp
+│   │   ├── codex
+│   │   ├── dbeaver
+│   │   ├── gcloud
+│   │   ├── gemini-cli
+│   │   ├── ghostty
+│   │   ├── github-cli
+│   │   ├── glados-tts
+│   │   ├── halloy
+│   │   ├── handy
+│   │   ├── jira
+│   │   ├── matcha
+│   │   ├── nchat
+│   │   ├── neovim
+│   │   ├── obsidian
+│   │   ├── point-reader
+│   │   ├── qmk
+│   │   ├── tailscale-core
+│   │   ├── tailscale-gui
+│   │   ├── terminal-zsh
+│   │   ├── tuifeed
+│   │   ├── weechat
+│   │   └── wezterm
+│   ├── Packages
+│   │   ├── SonyBridge
+│   │   ├── actionlint
+│   │   ├── aerospace
+│   │   ├── agnix-lsp
+│   │   ├── alejandra
+│   │   ├── argo-workflows
+│   │   ├── argocd
+│   │   ├── argocd-autopilot
+│   │   ├── audio-back
+│   │   ├── audio-desktop
+│   │   ├── audio-remote
+│   │   ├── avr-gcc-wrapper
+│   │   ├── avrdude
+│   │   ├── awscli2
+│   │   ├── bash-interactive
+│   │   ├── beeptui
+│   │   ├── black
+│   │   ├── brew
+│   │   ├── bun
+│   │   ├── bundler
+│   │   ├── cachix
+│   │   ├── cargo
+│   │   ├── cargo-audit
+│   │   ├── cargo-watch
+│   │   ├── cfn-lint
+│   │   ├── checkstyle
+│   │   ├── claude-code
+│   │   ├── cliamp
+│   │   ├── clippy
+│   │   ├── cocoapods
+│   │   ├── codex
+│   │   ├── cspell-language-server
+│   │   ├── curl
+│   │   ├── darwin-help
+│   │   ├── darwin-manpages
+│   │   ├── darwin-manual-html
+│   │   ├── darwin-option
+│   │   ├── darwin-rebuild
+│   │   ├── darwin-uninstaller
+│   │   ├── darwin-version
+│   │   ├── delve
+│   │   ├── deno
+│   │   ├── devenv
+│   │   ├── dfu-util
+│   │   ├── docker
+│   │   ├── docker-compose
+│   │   ├── docker-credential-helpers
+│   │   ├── duf
+│   │   ├── efm-langserver
+│   │   ├── eslint
+│   │   ├── fastfetch
+│   │   ├── fastlane
+│   │   ├── fd
+│   │   ├── ffmpeg
+│   │   ├── fzf
+│   │   ├── gama-tui
+│   │   ├── gawk
+│   │   ├── gcc-arm-embedded
+│   │   ├── gcc-wrapper
+│   │   ├── gdu
+│   │   ├── gemini-cli
+│   │   ├── gh
+│   │   ├── gh-dash
+│   │   ├── ghostscript
+│   │   ├── git
+│   │   ├── gitlab-ci-ls
+│   │   ├── glados-agent
+│   │   ├── glados-say
+│   │   ├── gnumake
+│   │   ├── gnupg
+│   │   ├── go
+│   │   ├── golangci-lint
+│   │   ├── google-cloud-sdk-565.0.0
+│   │   ├── google-java-format
+│   │   ├── gopls
+│   │   ├── gotools
+│   │   ├── gradle
+│   │   ├── groovy
+│   │   ├── groovy-language-server
+│   │   ├── imagemagick
+│   │   ├── janitor
+│   │   ├── jdt-language-server
+│   │   ├── jira-cli-go
+│   │   ├── jq
+│   │   ├── k9s
+│   │   ├── kubectl
+│   │   ├── kubectx
+│   │   ├── kubernetes-helm
+│   │   ├── kustomize
+│   │   ├── lazydocker
+│   │   ├── lazygit
+│   │   ├── lazyjira
+│   │   ├── lazysql
+│   │   ├── lua
+│   │   ├── lua-language-server
+│   │   ├── matcha
+│   │   ├── maven
+│   │   ├── mpv-with-scripts
+│   │   ├── nchat
+│   │   ├── neovim
+│   │   ├── nix
+│   │   ├── nix-info
+│   │   ├── nix-zsh-completions
+│   │   ├── nixd
+│   │   ├── nodejs
+│   │   ├── npm-check-updates
+│   │   ├── oh-my-posh
+│   │   ├── ollama
+│   │   ├── opentofu
+│   │   ├── pandoc-cli
+│   │   ├── pinentry
+│   │   ├── pngpaste
+│   │   ├── pnpm
+│   │   ├── podman
+│   │   ├── podman-compose
+│   │   ├── poetry
+│   │   ├── point-reader
+│   │   ├── pre-commit
+│   │   ├── prettier
+│   │   ├── pulumi
+│   │   ├── pyright
+│   │   ├── python3
+│   │   ├── python3-3.13.18-env
+│   │   ├── qmk
+│   │   ├── rclone
+│   │   ├── ripgrep
+│   │   ├── rubocop
+│   │   ├── ruby
+│   │   ├── ruby-lsp
+│   │   ├── ruff
+│   │   ├── rust-analyzer
+│   │   ├── rustc
+│   │   ├── rustfmt
+│   │   ├── sops
+│   │   ├── ssm-session-manager-plugin
+│   │   ├── stow
+│   │   ├── stylua
+│   │   ├── swiftformat
+│   │   ├── swiftlint
+│   │   ├── switchaudio-osx
+│   │   ├── tailscale
+│   │   ├── taplo
+│   │   ├── terminal-notifier
+│   │   ├── terraform-ls
+│   │   ├── texinfo-interactive
+│   │   ├── texlive-2025-r78234-final-env
+│   │   ├── tflint
+│   │   ├── tfsec
+│   │   ├── tmux
+│   │   ├── tree-sitter
+│   │   ├── tuifeed
+│   │   ├── tuist
+│   │   ├── typescript
+│   │   ├── typescript-language-server
+│   │   ├── unzip
+│   │   ├── vscode-langservers-extracted
+│   │   ├── weather
+│   │   ├── weechat-bin-env
+│   │   ├── wget
+│   │   ├── wthrr
+│   │   ├── xcodes
+│   │   ├── yaml-language-server
+│   │   ├── zsh
+│   │   ├── zstd
+│   │   └── zulu-ca-jdk
+│   ├── Casks
+│   │   ├── beeper
+│   │   ├── bruno
+│   │   ├── chatgpt
+│   │   ├── claude
+│   │   ├── dbeaver-community
+│   │   ├── eqmac
+│   │   ├── ferdium
+│   │   ├── firefox
+│   │   ├── firefox@developer-edition
+│   │   ├── ghostty
+│   │   ├── google-chrome
+│   │   ├── halloy
+│   │   ├── handy
+│   │   ├── iterm2
+│   │   ├── miniconda
+│   │   ├── obsidian
+│   │   ├── okta-verify
+│   │   ├── openlens
+│   │   ├── openlogi
+│   │   ├── qmk-toolbox
+│   │   ├── reminders-menubar
+│   │   ├── tailscale-app
+│   │   ├── tigervnc
+│   │   ├── typora
+│   │   ├── wezterm
+│   │   ├── zen
+│   │   └── zoom
+│   ├── Brews
+│   │   ├── espeak-ng
+│   │   ├── googleworkspace-cli
+│   │   ├── mas
+│   │   └── xcode-build-server
 └── Users
     ├── glados
-    │   ├── Profiles: glados
-    │   ├── Apps: None
-    │   ├── Packages: None
+    │   ├── Profiles
+    │   │   └── glados
+    │   ├── Apps
+    │   │   └── None
+    │   ├── Packages
+    │   │   └── None
     ├── nicolas
-    │   ├── Profiles: work
-    │   ├── Apps: aws-cli, bat, cspell, firefox, firefox-developer-edition, gitlab-cli, glow, irssi, newsboat, wechat,
-    │   │   yazi, zoxide
-    │   ├── Packages: bat, btop, cbonsai, cmatrix, ctop, fzf, glab, glow, gws-tui, htop, lynx, newsboat, nyancat, pipes,
-    │   │   tuxedo, typescript, yazi, zoxide
+    │   ├── Profiles
+    │   │   └── work
+    │   ├── Apps
+    │   │   ├── aws-cli
+    │   │   ├── bat
+    │   │   ├── cspell
+    │   │   ├── firefox
+    │   │   ├── firefox-developer-edition
+    │   │   ├── gitlab-cli
+    │   │   ├── glow
+    │   │   ├── irssi
+    │   │   ├── newsboat
+    │   │   ├── wechat
+    │   │   ├── yazi
+    │   │   └── zoxide
+    │   ├── Packages
+    │   │   ├── bat
+    │   │   ├── btop
+    │   │   ├── cbonsai
+    │   │   ├── cmatrix
+    │   │   ├── ctop
+    │   │   ├── fzf
+    │   │   ├── glab
+    │   │   ├── glow
+    │   │   ├── gws-tui
+    │   │   ├── htop
+    │   │   ├── lynx
+    │   │   ├── newsboat
+    │   │   ├── nyancat
+    │   │   ├── pipes
+    │   │   ├── tuxedo
+    │   │   ├── typescript
+    │   │   ├── yazi
+    │   │   └── zoxide
 ```
 
 </details>
@@ -211,26 +706,123 @@ outer-heaven
 
 ```text
 aperture-bootstrap
-├── Host modules: profileModules.root, rpiModules.bootstrap-rpi5
+├── Host modules
+│   ├── profileModules.root
+│   └── rpiModules.bootstrap-rpi5
 ├── Host packages
-│   ├── Apps: None
-│   ├── Packages: acl, attr, bash-interactive, bcache-tools, bind, bzip2, ccrypt, coreutils-full, cpio, cryptsetup,
-│   │   curl, dbus, dbus-broker, ddrescue, dhcpcd, diffutils, disko, dosfstools, e2fsprogs, efibootmgr, efivar,
-│   │   findutils, fontconfig, fuse, gawk, git, glibc, glibc-locales, gnugrep, gnused, gnutar, gptfdisk, gzip, hdparm,
-│   │   hicolor-icon-theme, hostname-debian, iproute2, iptables, iputils, jq, kbd, kexec-tools, kmod, less, libcap,
-│   │   libressl, linux-pam, lvm2, man-db, mkpasswd, ms-sys, mtools, nano, ncurses, nix, nix-bash-completions, nix-info,
-│   │   nixos-build-vms, nixos-enter, nixos-firewall-tool, nixos-generate-config, nixos-install, nixos-option,
-│   │   nixos-rebuild-ng, nixos-version, nvme-cli, openresolv, openssh, parted, patch, pciutils, perl, procps, rsync,
-│   │   screen, sdparm, shadow, shared-mime-info, smartmontools, socat, sound-theme-freedesktop, sshfs-fuse, strace,
-│   │   sudo, systemd, tcpdump, testdisk, time, unzip, usbutils, util-linux, vim, w3m, which, wpa_supplicant, xz, zip,
-│   │   zstd
-│   ├── Casks: None
-│   ├── Brews: None
+│   ├── Apps
+│   │   └── None
+│   ├── Packages
+│   │   ├── acl
+│   │   ├── attr
+│   │   ├── bash-interactive
+│   │   ├── bcache-tools
+│   │   ├── bind
+│   │   ├── bzip2
+│   │   ├── ccrypt
+│   │   ├── coreutils-full
+│   │   ├── cpio
+│   │   ├── cryptsetup
+│   │   ├── curl
+│   │   ├── dbus
+│   │   ├── dbus-broker
+│   │   ├── ddrescue
+│   │   ├── dhcpcd
+│   │   ├── diffutils
+│   │   ├── disko
+│   │   ├── dosfstools
+│   │   ├── e2fsprogs
+│   │   ├── efibootmgr
+│   │   ├── efivar
+│   │   ├── findutils
+│   │   ├── fontconfig
+│   │   ├── fuse
+│   │   ├── gawk
+│   │   ├── git
+│   │   ├── glibc
+│   │   ├── glibc-locales
+│   │   ├── gnugrep
+│   │   ├── gnused
+│   │   ├── gnutar
+│   │   ├── gptfdisk
+│   │   ├── gzip
+│   │   ├── hdparm
+│   │   ├── hicolor-icon-theme
+│   │   ├── hostname-debian
+│   │   ├── iproute2
+│   │   ├── iptables
+│   │   ├── iputils
+│   │   ├── jq
+│   │   ├── kbd
+│   │   ├── kexec-tools
+│   │   ├── kmod
+│   │   ├── less
+│   │   ├── libcap
+│   │   ├── libressl
+│   │   ├── linux-pam
+│   │   ├── lvm2
+│   │   ├── man-db
+│   │   ├── mkpasswd
+│   │   ├── ms-sys
+│   │   ├── mtools
+│   │   ├── nano
+│   │   ├── ncurses
+│   │   ├── nix
+│   │   ├── nix-bash-completions
+│   │   ├── nix-info
+│   │   ├── nixos-build-vms
+│   │   ├── nixos-enter
+│   │   ├── nixos-firewall-tool
+│   │   ├── nixos-generate-config
+│   │   ├── nixos-install
+│   │   ├── nixos-option
+│   │   ├── nixos-rebuild-ng
+│   │   ├── nixos-version
+│   │   ├── nvme-cli
+│   │   ├── openresolv
+│   │   ├── openssh
+│   │   ├── parted
+│   │   ├── patch
+│   │   ├── pciutils
+│   │   ├── perl
+│   │   ├── procps
+│   │   ├── rsync
+│   │   ├── screen
+│   │   ├── sdparm
+│   │   ├── shadow
+│   │   ├── shared-mime-info
+│   │   ├── smartmontools
+│   │   ├── socat
+│   │   ├── sound-theme-freedesktop
+│   │   ├── sshfs-fuse
+│   │   ├── strace
+│   │   ├── sudo
+│   │   ├── systemd
+│   │   ├── tcpdump
+│   │   ├── testdisk
+│   │   ├── time
+│   │   ├── unzip
+│   │   ├── usbutils
+│   │   ├── util-linux
+│   │   ├── vim
+│   │   ├── w3m
+│   │   ├── which
+│   │   ├── wpa_supplicant
+│   │   ├── xz
+│   │   ├── zip
+│   │   └── zstd
+│   ├── Casks
+│   │   └── None
+│   ├── Brews
+│   │   └── None
 └── Users
     ├── root
-    │   ├── Profiles: root
-    │   ├── Apps: None
-    │   ├── Packages: None
+    │   ├── Profiles
+    │   │   └── root
+    │   ├── Apps
+    │   │   └── None
+    │   ├── Packages
+    │   │   └── None
 ```
 
 </details>
@@ -240,42 +832,259 @@ aperture-bootstrap
 
 ```text
 aperture-science
-├── Host modules: applicationModules.ai, applicationModules.github-cli, applicationModules.handy,
-│   applicationModules.neovim, applicationModules.remote-touchpad, applicationModules.tailscale.core,
-│   applicationModules.terminal-zsh, applicationModules.ub-mode, commonModules.agent-wiki, commonModules.apps,
-│   commonModules.claude-hooks, commonModules.dotfiles, commonModules.host-secrets, commonModules.settings,
-│   commonModules.shared-plain, commonModules.userProfiles, commonModules.wallpaper, commonModules.weather,
-│   nixosModules.base-machine, nixosModules.firefox, nixosModules.hyprland-desktop, nixosModules.nix-anywhere,
-│   nixosModules.wezterm, nixosModules.wifi, profileModules.aws-credentials, profileModules.nicolas,
-│   profileModules.terminal-tools, rpiModules.base, rpiModules.disko-nvme, rpiModules.hardware-rpi5,
-│   rpiModules.performance
+├── Host modules
+│   ├── applicationModules.ai
+│   ├── applicationModules.github-cli
+│   ├── applicationModules.handy
+│   ├── applicationModules.neovim
+│   ├── applicationModules.remote-touchpad
+│   ├── applicationModules.tailscale.core
+│   ├── applicationModules.terminal-zsh
+│   ├── applicationModules.ub-mode
+│   ├── commonModules.agent-wiki
+│   ├── commonModules.apps
+│   ├── commonModules.claude-hooks
+│   ├── commonModules.dotfiles
+│   ├── commonModules.host-secrets
+│   ├── commonModules.settings
+│   ├── commonModules.shared-plain
+│   ├── commonModules.userProfiles
+│   ├── commonModules.wallpaper
+│   ├── commonModules.weather
+│   ├── nixosModules.base-machine
+│   ├── nixosModules.firefox
+│   ├── nixosModules.hyprland-desktop
+│   ├── nixosModules.nix-anywhere
+│   ├── nixosModules.wezterm
+│   ├── nixosModules.wifi
+│   ├── profileModules.aws-credentials
+│   ├── profileModules.nicolas
+│   ├── profileModules.terminal-tools
+│   ├── rpiModules.base
+│   ├── rpiModules.disko-nvme
+│   ├── rpiModules.hardware-rpi5
+│   └── rpiModules.performance
 ├── Host packages
-│   ├── Apps: github-cli, handy, neovim, opencode, remote-touchpad, tailscale-core, terminal-zsh, ub-mode, wezterm
-│   ├── Packages: acl, actionlint, agnix-lsp, ai, ai-embed, ai-image, ai-model, ai-route, ai-server, ai-speak,
-│   │   ai-transcribe, ai-vision, alejandra, attr, avahi, awww, bash-interactive, bcache-tools, bind, btop, bzip2,
-│   │   cachix, cargo, coreutils-full, cpio, crapper, cspell-language-server, curl, dbus, dbus-broker, dconf, dhcpcd,
-│   │   diffutils, disko, dolphin, dosfstools, dryer, e2fsprogs, efm-langserver, fastfetch, fd, ffmpeg, findutils,
-│   │   fontconfig, foot, fuse, fzf, gama-tui, gawk, gcc-wrapper, gh, gh-dash, ghostscript-with-X, git, gitlab-ci-ls,
-│   │   glab, glibc, glibc-locales, gnugrep, gnumake, gnused, gnutar, go, grim, gzip, handy, hicolor-icon-theme,
-│   │   hostname-debian, htop, hyprland, hyprpaper, imagemagick, iproute2, iptables, iputils, jq, kbd, kexec-tools,
-│   │   kmod, lazygit, lazysql, ld-library-path, less, libcap, libressl, linux-pam, lua, lua-language-server, lvm2,
-│   │   man-db, mkpasswd, mpv-with-scripts, mtools, mutator, nano, ncurses, neovim, nerd-fonts-jetbrains-mono, nix,
-│   │   nix-bash-completions, nix-info, nix-zsh-completions, nixd, nixos-build-vms, nixos-enter, nixos-firewall-tool,
-│   │   nixos-generate-config, nixos-icons, nixos-install, nixos-option, nixos-rebuild-ng, nixos-version, nodejs,
-│   │   obsidian, oh-my-posh, opencode, openjdk, openresolv, openssh, pandoc-cli, patch, pciutils, perl, pipewire,
-│   │   polkit, procps, python3, rclone, remote-touchpad, ripgrep, rofi, rsync, rtkit, rustc, sdnotify-wrapper, seatd,
-│   │   shadow, shared-mime-info, slurp, sops, sound-theme-freedesktop, speech-dispatcher, stow, strace, stylua, sudo,
-│   │   systemd, tailscale, taplo, terraform, texlive-2025-r78234-final-env, time, tmux, tree-sitter, uml-viewer, unzip,
-│   │   util-linux, vim, waybar, wayvnc, weather, wezterm, wget, which, wireplumber, wl-clipboard, wofi, wpa_supplicant,
-│   │   wthrr, wtype, xclip, xdg-desktop-portal, xdg-desktop-portal-gtk, xdg-desktop-portal-hyprland, xdg-utils,
-│   │   xwayland, xz, yaml-language-server, zsh, zstd
-│   ├── Casks: None
-│   ├── Brews: None
+│   ├── Apps
+│   │   ├── github-cli
+│   │   ├── handy
+│   │   ├── neovim
+│   │   ├── opencode
+│   │   ├── remote-touchpad
+│   │   ├── tailscale-core
+│   │   ├── terminal-zsh
+│   │   ├── ub-mode
+│   │   └── wezterm
+│   ├── Packages
+│   │   ├── acl
+│   │   ├── actionlint
+│   │   ├── agnix-lsp
+│   │   ├── ai
+│   │   ├── ai-embed
+│   │   ├── ai-image
+│   │   ├── ai-model
+│   │   ├── ai-route
+│   │   ├── ai-server
+│   │   ├── ai-speak
+│   │   ├── ai-transcribe
+│   │   ├── ai-vision
+│   │   ├── alejandra
+│   │   ├── attr
+│   │   ├── avahi
+│   │   ├── awww
+│   │   ├── bash-interactive
+│   │   ├── bcache-tools
+│   │   ├── bind
+│   │   ├── btop
+│   │   ├── bzip2
+│   │   ├── cachix
+│   │   ├── cargo
+│   │   ├── coreutils-full
+│   │   ├── cpio
+│   │   ├── crapper
+│   │   ├── cspell-language-server
+│   │   ├── curl
+│   │   ├── dbus
+│   │   ├── dbus-broker
+│   │   ├── dconf
+│   │   ├── dhcpcd
+│   │   ├── diffutils
+│   │   ├── disko
+│   │   ├── dolphin
+│   │   ├── dosfstools
+│   │   ├── dryer
+│   │   ├── e2fsprogs
+│   │   ├── efm-langserver
+│   │   ├── fastfetch
+│   │   ├── fd
+│   │   ├── ffmpeg
+│   │   ├── findutils
+│   │   ├── fontconfig
+│   │   ├── foot
+│   │   ├── fuse
+│   │   ├── fzf
+│   │   ├── gama-tui
+│   │   ├── gawk
+│   │   ├── gcc-wrapper
+│   │   ├── gh
+│   │   ├── gh-dash
+│   │   ├── ghostscript-with-X
+│   │   ├── git
+│   │   ├── gitlab-ci-ls
+│   │   ├── glab
+│   │   ├── glibc
+│   │   ├── glibc-locales
+│   │   ├── gnugrep
+│   │   ├── gnumake
+│   │   ├── gnused
+│   │   ├── gnutar
+│   │   ├── go
+│   │   ├── grim
+│   │   ├── gzip
+│   │   ├── handy
+│   │   ├── hicolor-icon-theme
+│   │   ├── hostname-debian
+│   │   ├── htop
+│   │   ├── hyprland
+│   │   ├── hyprpaper
+│   │   ├── imagemagick
+│   │   ├── iproute2
+│   │   ├── iptables
+│   │   ├── iputils
+│   │   ├── jq
+│   │   ├── kbd
+│   │   ├── kexec-tools
+│   │   ├── kmod
+│   │   ├── lazygit
+│   │   ├── lazysql
+│   │   ├── ld-library-path
+│   │   ├── less
+│   │   ├── libcap
+│   │   ├── libressl
+│   │   ├── linux-pam
+│   │   ├── lua
+│   │   ├── lua-language-server
+│   │   ├── lvm2
+│   │   ├── man-db
+│   │   ├── mkpasswd
+│   │   ├── mpv-with-scripts
+│   │   ├── mtools
+│   │   ├── mutator
+│   │   ├── nano
+│   │   ├── ncurses
+│   │   ├── neovim
+│   │   ├── nerd-fonts-jetbrains-mono
+│   │   ├── nix
+│   │   ├── nix-bash-completions
+│   │   ├── nix-info
+│   │   ├── nix-zsh-completions
+│   │   ├── nixd
+│   │   ├── nixos-build-vms
+│   │   ├── nixos-enter
+│   │   ├── nixos-firewall-tool
+│   │   ├── nixos-generate-config
+│   │   ├── nixos-icons
+│   │   ├── nixos-install
+│   │   ├── nixos-option
+│   │   ├── nixos-rebuild-ng
+│   │   ├── nixos-version
+│   │   ├── nodejs
+│   │   ├── obsidian
+│   │   ├── oh-my-posh
+│   │   ├── opencode
+│   │   ├── openjdk
+│   │   ├── openresolv
+│   │   ├── openssh
+│   │   ├── pandoc-cli
+│   │   ├── patch
+│   │   ├── pciutils
+│   │   ├── perl
+│   │   ├── pipewire
+│   │   ├── polkit
+│   │   ├── procps
+│   │   ├── python3
+│   │   ├── rclone
+│   │   ├── remote-touchpad
+│   │   ├── ripgrep
+│   │   ├── rofi
+│   │   ├── rsync
+│   │   ├── rtkit
+│   │   ├── rustc
+│   │   ├── sdnotify-wrapper
+│   │   ├── seatd
+│   │   ├── shadow
+│   │   ├── shared-mime-info
+│   │   ├── slurp
+│   │   ├── sops
+│   │   ├── sound-theme-freedesktop
+│   │   ├── speech-dispatcher
+│   │   ├── stow
+│   │   ├── strace
+│   │   ├── stylua
+│   │   ├── sudo
+│   │   ├── systemd
+│   │   ├── tailscale
+│   │   ├── taplo
+│   │   ├── terraform
+│   │   ├── texlive-2025-r78234-final-env
+│   │   ├── time
+│   │   ├── tmux
+│   │   ├── tree-sitter
+│   │   ├── uml-viewer
+│   │   ├── unzip
+│   │   ├── util-linux
+│   │   ├── vim
+│   │   ├── waybar
+│   │   ├── wayvnc
+│   │   ├── weather
+│   │   ├── wezterm
+│   │   ├── wget
+│   │   ├── which
+│   │   ├── wireplumber
+│   │   ├── wl-clipboard
+│   │   ├── wofi
+│   │   ├── wpa_supplicant
+│   │   ├── wthrr
+│   │   ├── wtype
+│   │   ├── xclip
+│   │   ├── xdg-desktop-portal
+│   │   ├── xdg-desktop-portal-gtk
+│   │   ├── xdg-desktop-portal-hyprland
+│   │   ├── xdg-utils
+│   │   ├── xwayland
+│   │   ├── xz
+│   │   ├── yaml-language-server
+│   │   ├── zsh
+│   │   └── zstd
+│   ├── Casks
+│   │   └── None
+│   ├── Brews
+│   │   └── None
 └── Users
     ├── nicolas
-    │   ├── Profiles: nicolas
-    │   ├── Apps: bat, firefox, newsboat, wechat, yazi, zoxide
-    │   ├── Packages: bat, cbonsai, cmatrix, firefox, fzf, gws-tui, newsboat, nyancat, pipes, tuxedo, uv, yazi, zoxide
+    │   ├── Profiles
+    │   │   └── nicolas
+    │   ├── Apps
+    │   │   ├── bat
+    │   │   ├── firefox
+    │   │   ├── newsboat
+    │   │   ├── wechat
+    │   │   ├── yazi
+    │   │   └── zoxide
+    │   ├── Packages
+    │   │   ├── bat
+    │   │   ├── cbonsai
+    │   │   ├── cmatrix
+    │   │   ├── firefox
+    │   │   ├── fzf
+    │   │   ├── gws-tui
+    │   │   ├── newsboat
+    │   │   ├── nyancat
+    │   │   ├── pipes
+    │   │   ├── tuxedo
+    │   │   ├── uv
+    │   │   ├── yazi
+    │   │   └── zoxide
 ```
 
 </details>
@@ -285,31 +1094,161 @@ aperture-science
 
 ```text
 black-mesa
-├── Host modules: applicationModules.kvm, applicationModules.pihole, applicationModules.tailscale.core,
-│   applicationModules.tofu-dns, commonModules.agent-wiki, commonModules.apps, commonModules.claude-hooks,
-│   commonModules.dotfiles, commonModules.git-identity, commonModules.host-secrets, commonModules.settings,
-│   commonModules.sops-gpg, commonModules.userProfiles, nixosModules.base-machine, nixosModules.keyboard,
-│   nixosModules.wifi, profileModules.pihole, profileModules.terminal-tools, rpiModules.base, rpiModules.performance,
-│   rpiModules.sd-zero2w
+├── Host modules
+│   ├── applicationModules.kvm
+│   ├── applicationModules.pihole
+│   ├── applicationModules.tailscale.core
+│   ├── applicationModules.tofu-dns
+│   ├── commonModules.agent-wiki
+│   ├── commonModules.apps
+│   ├── commonModules.claude-hooks
+│   ├── commonModules.dotfiles
+│   ├── commonModules.git-identity
+│   ├── commonModules.host-secrets
+│   ├── commonModules.settings
+│   ├── commonModules.sops-gpg
+│   ├── commonModules.userProfiles
+│   ├── nixosModules.base-machine
+│   ├── nixosModules.keyboard
+│   ├── nixosModules.wifi
+│   ├── profileModules.pihole
+│   ├── profileModules.terminal-tools
+│   ├── rpiModules.base
+│   ├── rpiModules.performance
+│   └── rpiModules.sd-zero2w
 ├── Host packages
-│   ├── Apps: tailscale-core
-│   ├── Packages: acl, attr, bash-interactive, bcache-tools, bind, bzip2, ccrypt, coreutils-full, cpio, cryptsetup,
-│   │   curl, dbus, dbus-broker, ddrescue, dhcpcd, diffutils, disko, dosfstools, e2fsprogs, efibootmgr, efivar,
-│   │   findutils, fontconfig, fuse, gawk, git, glibc, glibc-locales, gnugrep, gnupg, gnused, gnutar, gptfdisk, gzip,
-│   │   hdparm, hicolor-icon-theme, hostname-debian, iproute2, iptables, iputils, jq, kbd, kexec-tools, kmod,
-│   │   ld-library-path, less, libcap, libressl, linux-pam, lvm2, man-db, mkpasswd, ms-sys, mtools, nano, ncurses, nix,
-│   │   nix-bash-completions, nix-info, nixos-build-vms, nixos-enter, nixos-firewall-tool, nixos-generate-config,
-│   │   nixos-install, nixos-option, nixos-rebuild-ng, nixos-version, nvme-cli, openresolv, openssh, parted, patch,
-│   │   pciutils, perl, podman, procps, rsync, screen, sdparm, shadow, shared-mime-info, smartmontools, socat,
-│   │   sound-theme-freedesktop, sshfs-fuse, stow, strace, sudo, systemd, tailscale, tcpdump, testdisk, time, unzip,
-│   │   usbutils, ustreamer, util-linux, v4l-utils, vim, w3m, which, wpa_supplicant, xz, zip, zstd
-│   ├── Casks: None
-│   ├── Brews: None
+│   ├── Apps
+│   │   └── tailscale-core
+│   ├── Packages
+│   │   ├── acl
+│   │   ├── attr
+│   │   ├── bash-interactive
+│   │   ├── bcache-tools
+│   │   ├── bind
+│   │   ├── bzip2
+│   │   ├── ccrypt
+│   │   ├── coreutils-full
+│   │   ├── cpio
+│   │   ├── cryptsetup
+│   │   ├── curl
+│   │   ├── dbus
+│   │   ├── dbus-broker
+│   │   ├── ddrescue
+│   │   ├── dhcpcd
+│   │   ├── diffutils
+│   │   ├── disko
+│   │   ├── dosfstools
+│   │   ├── e2fsprogs
+│   │   ├── efibootmgr
+│   │   ├── efivar
+│   │   ├── findutils
+│   │   ├── fontconfig
+│   │   ├── fuse
+│   │   ├── gawk
+│   │   ├── git
+│   │   ├── glibc
+│   │   ├── glibc-locales
+│   │   ├── gnugrep
+│   │   ├── gnupg
+│   │   ├── gnused
+│   │   ├── gnutar
+│   │   ├── gptfdisk
+│   │   ├── gzip
+│   │   ├── hdparm
+│   │   ├── hicolor-icon-theme
+│   │   ├── hostname-debian
+│   │   ├── iproute2
+│   │   ├── iptables
+│   │   ├── iputils
+│   │   ├── jq
+│   │   ├── kbd
+│   │   ├── kexec-tools
+│   │   ├── kmod
+│   │   ├── ld-library-path
+│   │   ├── less
+│   │   ├── libcap
+│   │   ├── libressl
+│   │   ├── linux-pam
+│   │   ├── lvm2
+│   │   ├── man-db
+│   │   ├── mkpasswd
+│   │   ├── ms-sys
+│   │   ├── mtools
+│   │   ├── nano
+│   │   ├── ncurses
+│   │   ├── nix
+│   │   ├── nix-bash-completions
+│   │   ├── nix-info
+│   │   ├── nixos-build-vms
+│   │   ├── nixos-enter
+│   │   ├── nixos-firewall-tool
+│   │   ├── nixos-generate-config
+│   │   ├── nixos-install
+│   │   ├── nixos-option
+│   │   ├── nixos-rebuild-ng
+│   │   ├── nixos-version
+│   │   ├── nvme-cli
+│   │   ├── openresolv
+│   │   ├── openssh
+│   │   ├── parted
+│   │   ├── patch
+│   │   ├── pciutils
+│   │   ├── perl
+│   │   ├── podman
+│   │   ├── procps
+│   │   ├── rsync
+│   │   ├── screen
+│   │   ├── sdparm
+│   │   ├── shadow
+│   │   ├── shared-mime-info
+│   │   ├── smartmontools
+│   │   ├── socat
+│   │   ├── sound-theme-freedesktop
+│   │   ├── sshfs-fuse
+│   │   ├── stow
+│   │   ├── strace
+│   │   ├── sudo
+│   │   ├── systemd
+│   │   ├── tailscale
+│   │   ├── tcpdump
+│   │   ├── testdisk
+│   │   ├── time
+│   │   ├── unzip
+│   │   ├── usbutils
+│   │   ├── ustreamer
+│   │   ├── util-linux
+│   │   ├── v4l-utils
+│   │   ├── vim
+│   │   ├── w3m
+│   │   ├── which
+│   │   ├── wpa_supplicant
+│   │   ├── xz
+│   │   ├── zip
+│   │   └── zstd
+│   ├── Casks
+│   │   └── None
+│   ├── Brews
+│   │   └── None
 └── Users
     ├── pihole
-    │   ├── Profiles: nicolas-pihole
-    │   ├── Apps: bat, yazi, zoxide
-    │   ├── Packages: bat, cbonsai, cmatrix, fzf, gws-tui, nyancat, pipes, tuxedo, uv, yazi, zoxide
+    │   ├── Profiles
+    │   │   └── nicolas-pihole
+    │   ├── Apps
+    │   │   ├── bat
+    │   │   ├── yazi
+    │   │   └── zoxide
+    │   ├── Packages
+    │   │   ├── bat
+    │   │   ├── cbonsai
+    │   │   ├── cmatrix
+    │   │   ├── fzf
+    │   │   ├── gws-tui
+    │   │   ├── nyancat
+    │   │   ├── pipes
+    │   │   ├── tuxedo
+    │   │   ├── uv
+    │   │   ├── yazi
+    │   │   └── zoxide
 ```
 
 </details>
@@ -319,26 +1258,142 @@ black-mesa
 
 ```text
 valve
-├── Host modules: commonModules.agent-wiki, commonModules.apps, commonModules.claude-hooks, commonModules.dotfiles,
-│   commonModules.settings, profileModules.root, profileModules.terminal-tools, rpiModules.base, rpiModules.sd-pi5
+├── Host modules
+│   ├── commonModules.agent-wiki
+│   ├── commonModules.apps
+│   ├── commonModules.claude-hooks
+│   ├── commonModules.dotfiles
+│   ├── commonModules.settings
+│   ├── profileModules.root
+│   ├── profileModules.terminal-tools
+│   ├── rpiModules.base
+│   └── rpiModules.sd-pi5
 ├── Host packages
-│   ├── Apps: None
-│   ├── Packages: acl, attr, bash-interactive, bcache-tools, bind, bzip2, ccrypt, coreutils-full, cpio, cryptsetup,
-│   │   curl, dbus, dbus-broker, ddrescue, dhcpcd, diffutils, disko, dosfstools, e2fsprogs, efibootmgr, efivar,
-│   │   findutils, fontconfig, fuse, gawk, git, glibc, glibc-locales, gnugrep, gnused, gnutar, gptfdisk, gzip, hdparm,
-│   │   hicolor-icon-theme, hostname-debian, iproute2, iptables, iputils, jq, kbd, kexec-tools, kmod, less, libcap,
-│   │   libressl, linux-pam, lvm2, man-db, mkpasswd, ms-sys, mtools, nano, ncurses, nix, nix-bash-completions, nix-info,
-│   │   nixos-build-vms, nixos-enter, nixos-firewall-tool, nixos-generate-config, nixos-install, nixos-option,
-│   │   nixos-rebuild-ng, nixos-version, nvme-cli, openresolv, openssh, parted, patch, pciutils, perl, procps, rsync,
-│   │   screen, sdparm, shadow, shared-mime-info, smartmontools, socat, sound-theme-freedesktop, sshfs-fuse, stow,
-│   │   strace, sudo, systemd, tcpdump, testdisk, time, unzip, usbutils, util-linux, vim, w3m, which, xz, zip, zstd
-│   ├── Casks: None
-│   ├── Brews: None
+│   ├── Apps
+│   │   └── None
+│   ├── Packages
+│   │   ├── acl
+│   │   ├── attr
+│   │   ├── bash-interactive
+│   │   ├── bcache-tools
+│   │   ├── bind
+│   │   ├── bzip2
+│   │   ├── ccrypt
+│   │   ├── coreutils-full
+│   │   ├── cpio
+│   │   ├── cryptsetup
+│   │   ├── curl
+│   │   ├── dbus
+│   │   ├── dbus-broker
+│   │   ├── ddrescue
+│   │   ├── dhcpcd
+│   │   ├── diffutils
+│   │   ├── disko
+│   │   ├── dosfstools
+│   │   ├── e2fsprogs
+│   │   ├── efibootmgr
+│   │   ├── efivar
+│   │   ├── findutils
+│   │   ├── fontconfig
+│   │   ├── fuse
+│   │   ├── gawk
+│   │   ├── git
+│   │   ├── glibc
+│   │   ├── glibc-locales
+│   │   ├── gnugrep
+│   │   ├── gnused
+│   │   ├── gnutar
+│   │   ├── gptfdisk
+│   │   ├── gzip
+│   │   ├── hdparm
+│   │   ├── hicolor-icon-theme
+│   │   ├── hostname-debian
+│   │   ├── iproute2
+│   │   ├── iptables
+│   │   ├── iputils
+│   │   ├── jq
+│   │   ├── kbd
+│   │   ├── kexec-tools
+│   │   ├── kmod
+│   │   ├── less
+│   │   ├── libcap
+│   │   ├── libressl
+│   │   ├── linux-pam
+│   │   ├── lvm2
+│   │   ├── man-db
+│   │   ├── mkpasswd
+│   │   ├── ms-sys
+│   │   ├── mtools
+│   │   ├── nano
+│   │   ├── ncurses
+│   │   ├── nix
+│   │   ├── nix-bash-completions
+│   │   ├── nix-info
+│   │   ├── nixos-build-vms
+│   │   ├── nixos-enter
+│   │   ├── nixos-firewall-tool
+│   │   ├── nixos-generate-config
+│   │   ├── nixos-install
+│   │   ├── nixos-option
+│   │   ├── nixos-rebuild-ng
+│   │   ├── nixos-version
+│   │   ├── nvme-cli
+│   │   ├── openresolv
+│   │   ├── openssh
+│   │   ├── parted
+│   │   ├── patch
+│   │   ├── pciutils
+│   │   ├── perl
+│   │   ├── procps
+│   │   ├── rsync
+│   │   ├── screen
+│   │   ├── sdparm
+│   │   ├── shadow
+│   │   ├── shared-mime-info
+│   │   ├── smartmontools
+│   │   ├── socat
+│   │   ├── sound-theme-freedesktop
+│   │   ├── sshfs-fuse
+│   │   ├── stow
+│   │   ├── strace
+│   │   ├── sudo
+│   │   ├── systemd
+│   │   ├── tcpdump
+│   │   ├── testdisk
+│   │   ├── time
+│   │   ├── unzip
+│   │   ├── usbutils
+│   │   ├── util-linux
+│   │   ├── vim
+│   │   ├── w3m
+│   │   ├── which
+│   │   ├── xz
+│   │   ├── zip
+│   │   └── zstd
+│   ├── Casks
+│   │   └── None
+│   ├── Brews
+│   │   └── None
 └── Users
     ├── root
-    │   ├── Profiles: root
-    │   ├── Apps: bat, yazi, zoxide
-    │   ├── Packages: bat, cbonsai, cmatrix, fzf, gws-tui, nyancat, pipes, tuxedo, uv, yazi, zoxide
+    │   ├── Profiles
+    │   │   └── root
+    │   ├── Apps
+    │   │   ├── bat
+    │   │   ├── yazi
+    │   │   └── zoxide
+    │   ├── Packages
+    │   │   ├── bat
+    │   │   ├── cbonsai
+    │   │   ├── cmatrix
+    │   │   ├── fzf
+    │   │   ├── gws-tui
+    │   │   ├── nyancat
+    │   │   ├── pipes
+    │   │   ├── tuxedo
+    │   │   ├── uv
+    │   │   ├── yazi
+    │   │   └── zoxide
 ```
 
 </details>
@@ -350,28 +1405,132 @@ valve
 
 ```text
 linux-bootstrap
-├── Host modules: commonModules.arch.nixos.x64, commonModules.authorized-keys, commonModules.network,
-│   profileModules.root
+├── Host modules
+│   ├── commonModules.arch.nixos.x64
+│   ├── commonModules.authorized-keys
+│   ├── commonModules.network
+│   └── profileModules.root
 ├── Host packages
-│   ├── Apps: None
-│   ├── Packages: acl, attr, bash-interactive, bcache-tools, bind, btrfs-progs, bzip2, ccrypt, cifs-utils,
-│   │   coreutils-full, cpio, cryptsetup, curl, dbus, dbus-broker, ddrescue, diffutils, dosfstools, e2fsprogs,
-│   │   efibootmgr, efivar, f2fs-tools, findutils, fuse, gawk, git, glibc, glibc-locales, gnugrep, gnused, gnutar,
-│   │   gptfdisk, grub, gzip, hdparm, hostname-debian, iproute2, iptables, iputils, jq, kbd, kexec-tools, kmod, less,
-│   │   libcap, libressl, linux-pam, lvm2, man-db, mdadm, mkpasswd, modemmanager, ms-sys, mtools, nano, ncurses,
-│   │   networkmanager, nix, nix-bash-completions, nix-info, nixos-build-vms, nixos-configuration-reference-manpage,
-│   │   nixos-enter, nixos-firewall-tool, nixos-generate-config, nixos-help, nixos-install, nixos-manual-html,
-│   │   nixos-option, nixos-rebuild-ng, nixos-version, ntfs3g, nvme-cli, openresolv, openssh, parted, patch, pciutils,
-│   │   polkit, procps, rsync, screen, sdparm, shadow, smartmontools, socat, sshfs-fuse, sudo, syslinux, systemd,
-│   │   tcpdump, testdisk, time, unzip, usbutils, util-linux, vim, w3m, which, wpa_supplicant, xfsprogs, xz, zfs, zip,
-│   │   zstd
-│   ├── Casks: None
-│   ├── Brews: None
+│   ├── Apps
+│   │   └── None
+│   ├── Packages
+│   │   ├── acl
+│   │   ├── attr
+│   │   ├── bash-interactive
+│   │   ├── bcache-tools
+│   │   ├── bind
+│   │   ├── btrfs-progs
+│   │   ├── bzip2
+│   │   ├── ccrypt
+│   │   ├── cifs-utils
+│   │   ├── coreutils-full
+│   │   ├── cpio
+│   │   ├── cryptsetup
+│   │   ├── curl
+│   │   ├── dbus
+│   │   ├── dbus-broker
+│   │   ├── ddrescue
+│   │   ├── diffutils
+│   │   ├── dosfstools
+│   │   ├── e2fsprogs
+│   │   ├── efibootmgr
+│   │   ├── efivar
+│   │   ├── f2fs-tools
+│   │   ├── findutils
+│   │   ├── fuse
+│   │   ├── gawk
+│   │   ├── git
+│   │   ├── glibc
+│   │   ├── glibc-locales
+│   │   ├── gnugrep
+│   │   ├── gnused
+│   │   ├── gnutar
+│   │   ├── gptfdisk
+│   │   ├── grub
+│   │   ├── gzip
+│   │   ├── hdparm
+│   │   ├── hostname-debian
+│   │   ├── iproute2
+│   │   ├── iptables
+│   │   ├── iputils
+│   │   ├── jq
+│   │   ├── kbd
+│   │   ├── kexec-tools
+│   │   ├── kmod
+│   │   ├── less
+│   │   ├── libcap
+│   │   ├── libressl
+│   │   ├── linux-pam
+│   │   ├── lvm2
+│   │   ├── man-db
+│   │   ├── mdadm
+│   │   ├── mkpasswd
+│   │   ├── modemmanager
+│   │   ├── ms-sys
+│   │   ├── mtools
+│   │   ├── nano
+│   │   ├── ncurses
+│   │   ├── networkmanager
+│   │   ├── nix
+│   │   ├── nix-bash-completions
+│   │   ├── nix-info
+│   │   ├── nixos-build-vms
+│   │   ├── nixos-configuration-reference-manpage
+│   │   ├── nixos-enter
+│   │   ├── nixos-firewall-tool
+│   │   ├── nixos-generate-config
+│   │   ├── nixos-help
+│   │   ├── nixos-install
+│   │   ├── nixos-manual-html
+│   │   ├── nixos-option
+│   │   ├── nixos-rebuild-ng
+│   │   ├── nixos-version
+│   │   ├── ntfs3g
+│   │   ├── nvme-cli
+│   │   ├── openresolv
+│   │   ├── openssh
+│   │   ├── parted
+│   │   ├── patch
+│   │   ├── pciutils
+│   │   ├── polkit
+│   │   ├── procps
+│   │   ├── rsync
+│   │   ├── screen
+│   │   ├── sdparm
+│   │   ├── shadow
+│   │   ├── smartmontools
+│   │   ├── socat
+│   │   ├── sshfs-fuse
+│   │   ├── sudo
+│   │   ├── syslinux
+│   │   ├── systemd
+│   │   ├── tcpdump
+│   │   ├── testdisk
+│   │   ├── time
+│   │   ├── unzip
+│   │   ├── usbutils
+│   │   ├── util-linux
+│   │   ├── vim
+│   │   ├── w3m
+│   │   ├── which
+│   │   ├── wpa_supplicant
+│   │   ├── xfsprogs
+│   │   ├── xz
+│   │   ├── zfs
+│   │   ├── zip
+│   │   └── zstd
+│   ├── Casks
+│   │   └── None
+│   ├── Brews
+│   │   └── None
 └── Users
     ├── root
-    │   ├── Profiles: root
-    │   ├── Apps: None
-    │   ├── Packages: None
+    │   ├── Profiles
+    │   │   └── root
+    │   ├── Apps
+    │   │   └── None
+    │   ├── Packages
+    │   │   └── None
 ```
 
 </details>
@@ -381,31 +1540,172 @@ linux-bootstrap
 
 ```text
 motherbase
-├── Host modules: applicationModules.docker-host, applicationModules.neovim, applicationModules.podman,
-│   applicationModules.samba-share, applicationModules.umami, nixosModules.disko-x86, nixosModules.nix-anywhere,
-│   nixosModules.x86-base, profileModules.nicolas-server
+├── Host modules
+│   ├── applicationModules.docker-host
+│   ├── applicationModules.neovim
+│   ├── applicationModules.podman
+│   ├── applicationModules.samba-share
+│   ├── applicationModules.umami
+│   ├── nixosModules.disko-x86
+│   ├── nixosModules.nix-anywhere
+│   ├── nixosModules.x86-base
+│   └── profileModules.nicolas-server
 ├── Host packages
-│   ├── Apps: docker-host, neovim, podman, samba-share, tailscale-core, umami
-│   ├── Packages: acl, actionlint, agnix-lsp, alejandra, attr, avahi, bash-interactive, bcache-tools, bind, bzip2,
-│   │   cargo, coreutils-full, cpio, cspell-language-server, curl, dbus, dbus-broker, dhcpcd, diffutils, docker-compose,
-│   │   dosfstools, e2fsprogs, efm-langserver, fd, findutils, fontconfig, fuse, fzf, gawk, gcc-wrapper, gh,
-│   │   ghostscript-with-X, git, gitlab-ci-ls, glibc, glibc-locales, gnugrep, gnumake, gnupg, gnused, gnutar, go, gzip,
-│   │   hicolor-icon-theme, hostname-debian, imagemagick, iproute2, iptables, iputils, jq, kbd, kexec-tools, kmod,
-│   │   lazydocker, lazygit, ld-library-path, less, libcap, libressl, linux-pam, lua-language-server, lvm2, man-db,
-│   │   mkpasswd, mtools, nano, ncurses, neovim, nix, nix-bash-completions, nix-info, nixd, nixos-build-vms,
-│   │   nixos-configuration-reference-manpage, nixos-enter, nixos-firewall-tool, nixos-generate-config, nixos-help,
-│   │   nixos-install, nixos-manual-html, nixos-option, nixos-rebuild-ng, nixos-version, nodejs, openjdk, openresolv,
-│   │   openssh, pandoc-cli, patch, perl, podman, podman-docker-compat-5.8.11, procps, python3, ripgrep, rsync, rustc,
-│   │   samba, shadow, shared-mime-info, sound-theme-freedesktop, stow, strace, stylua, sudo, systemd, tailscale,
-│   │   texinfo-interactive, texlive-2025-r78234-final-env, time, tree-sitter, unzip, util-linux, wget, which,
-│   │   wl-clipboard, wsdd, xclip, xz, yaml-language-server, zstd
-│   ├── Casks: None
-│   ├── Brews: None
+│   ├── Apps
+│   │   ├── docker-host
+│   │   ├── neovim
+│   │   ├── podman
+│   │   ├── samba-share
+│   │   ├── tailscale-core
+│   │   └── umami
+│   ├── Packages
+│   │   ├── acl
+│   │   ├── actionlint
+│   │   ├── agnix-lsp
+│   │   ├── alejandra
+│   │   ├── attr
+│   │   ├── avahi
+│   │   ├── bash-interactive
+│   │   ├── bcache-tools
+│   │   ├── bind
+│   │   ├── bzip2
+│   │   ├── cargo
+│   │   ├── coreutils-full
+│   │   ├── cpio
+│   │   ├── cspell-language-server
+│   │   ├── curl
+│   │   ├── dbus
+│   │   ├── dbus-broker
+│   │   ├── dhcpcd
+│   │   ├── diffutils
+│   │   ├── docker-compose
+│   │   ├── dosfstools
+│   │   ├── e2fsprogs
+│   │   ├── efm-langserver
+│   │   ├── fd
+│   │   ├── findutils
+│   │   ├── fontconfig
+│   │   ├── fuse
+│   │   ├── fzf
+│   │   ├── gawk
+│   │   ├── gcc-wrapper
+│   │   ├── gh
+│   │   ├── ghostscript-with-X
+│   │   ├── git
+│   │   ├── gitlab-ci-ls
+│   │   ├── glibc
+│   │   ├── glibc-locales
+│   │   ├── gnugrep
+│   │   ├── gnumake
+│   │   ├── gnupg
+│   │   ├── gnused
+│   │   ├── gnutar
+│   │   ├── go
+│   │   ├── gzip
+│   │   ├── hicolor-icon-theme
+│   │   ├── hostname-debian
+│   │   ├── imagemagick
+│   │   ├── iproute2
+│   │   ├── iptables
+│   │   ├── iputils
+│   │   ├── jq
+│   │   ├── kbd
+│   │   ├── kexec-tools
+│   │   ├── kmod
+│   │   ├── lazydocker
+│   │   ├── lazygit
+│   │   ├── ld-library-path
+│   │   ├── less
+│   │   ├── libcap
+│   │   ├── libressl
+│   │   ├── linux-pam
+│   │   ├── lua-language-server
+│   │   ├── lvm2
+│   │   ├── man-db
+│   │   ├── mkpasswd
+│   │   ├── mtools
+│   │   ├── nano
+│   │   ├── ncurses
+│   │   ├── neovim
+│   │   ├── nix
+│   │   ├── nix-bash-completions
+│   │   ├── nix-info
+│   │   ├── nixd
+│   │   ├── nixos-build-vms
+│   │   ├── nixos-configuration-reference-manpage
+│   │   ├── nixos-enter
+│   │   ├── nixos-firewall-tool
+│   │   ├── nixos-generate-config
+│   │   ├── nixos-help
+│   │   ├── nixos-install
+│   │   ├── nixos-manual-html
+│   │   ├── nixos-option
+│   │   ├── nixos-rebuild-ng
+│   │   ├── nixos-version
+│   │   ├── nodejs
+│   │   ├── openjdk
+│   │   ├── openresolv
+│   │   ├── openssh
+│   │   ├── pandoc-cli
+│   │   ├── patch
+│   │   ├── perl
+│   │   ├── podman
+│   │   ├── podman-docker-compat-5.8.11
+│   │   ├── procps
+│   │   ├── python3
+│   │   ├── ripgrep
+│   │   ├── rsync
+│   │   ├── rustc
+│   │   ├── samba
+│   │   ├── shadow
+│   │   ├── shared-mime-info
+│   │   ├── sound-theme-freedesktop
+│   │   ├── stow
+│   │   ├── strace
+│   │   ├── stylua
+│   │   ├── sudo
+│   │   ├── systemd
+│   │   ├── tailscale
+│   │   ├── texinfo-interactive
+│   │   ├── texlive-2025-r78234-final-env
+│   │   ├── time
+│   │   ├── tree-sitter
+│   │   ├── unzip
+│   │   ├── util-linux
+│   │   ├── wget
+│   │   ├── which
+│   │   ├── wl-clipboard
+│   │   ├── wsdd
+│   │   ├── xclip
+│   │   ├── xz
+│   │   ├── yaml-language-server
+│   │   └── zstd
+│   ├── Casks
+│   │   └── None
+│   ├── Brews
+│   │   └── None
 └── Users
     ├── nicolas
-    │   ├── Profiles: nicolas-server
-    │   ├── Apps: bat, newsboat, yazi, zoxide
-    │   ├── Packages: bat, cbonsai, cmatrix, fzf, gws-tui, newsboat, nyancat, pipes, tuxedo, uv, yazi, zoxide
+    │   ├── Profiles
+    │   │   └── nicolas-server
+    │   ├── Apps
+    │   │   ├── bat
+    │   │   ├── newsboat
+    │   │   ├── yazi
+    │   │   └── zoxide
+    │   ├── Packages
+    │   │   ├── bat
+    │   │   ├── cbonsai
+    │   │   ├── cmatrix
+    │   │   ├── fzf
+    │   │   ├── gws-tui
+    │   │   ├── newsboat
+    │   │   ├── nyancat
+    │   │   ├── pipes
+    │   │   ├── tuxedo
+    │   │   ├── uv
+    │   │   ├── yazi
+    │   │   └── zoxide
 ```
 
 </details>
@@ -415,25 +1715,118 @@ motherbase
 
 ```text
 msf
-├── Host modules: nixosModules.x86-base, profileModules.mediaserver
+├── Host modules
+│   ├── nixosModules.x86-base
+│   └── profileModules.mediaserver
 ├── Host packages
-│   ├── Apps: tailscale-core
-│   ├── Packages: acl, attr, bash-interactive, bcache-tools, bind, bzip2, coreutils-full, cpio, curl, dbus, dbus-broker,
-│   │   dhcpcd, diffutils, dosfstools, e2fsprogs, findutils, fontconfig, fuse, gawk, git, glibc, glibc-locales, gnugrep,
-│   │   gnupg, gnused, gnutar, gzip, hicolor-icon-theme, hostname-debian, iproute2, iptables, iputils, kbd, kexec-tools,
-│   │   kmod, ld-library-path, less, libcap, libressl, linux-pam, lvm2, man-db, mkpasswd, nano, ncurses, nix,
-│   │   nix-bash-completions, nix-info, nixos-build-vms, nixos-configuration-reference-manpage, nixos-enter,
-│   │   nixos-firewall-tool, nixos-generate-config, nixos-help, nixos-install, nixos-manual-html, nixos-option,
-│   │   nixos-rebuild-ng, nixos-version, openresolv, openssh, patch, perl, procps, rsync, shadow, shared-mime-info,
-│   │   sound-theme-freedesktop, stow, strace, sudo, systemd, tailscale, texinfo-interactive, time, util-linux, which,
-│   │   xz, zstd
-│   ├── Casks: None
-│   ├── Brews: None
+│   ├── Apps
+│   │   └── tailscale-core
+│   ├── Packages
+│   │   ├── acl
+│   │   ├── attr
+│   │   ├── bash-interactive
+│   │   ├── bcache-tools
+│   │   ├── bind
+│   │   ├── bzip2
+│   │   ├── coreutils-full
+│   │   ├── cpio
+│   │   ├── curl
+│   │   ├── dbus
+│   │   ├── dbus-broker
+│   │   ├── dhcpcd
+│   │   ├── diffutils
+│   │   ├── dosfstools
+│   │   ├── e2fsprogs
+│   │   ├── findutils
+│   │   ├── fontconfig
+│   │   ├── fuse
+│   │   ├── gawk
+│   │   ├── git
+│   │   ├── glibc
+│   │   ├── glibc-locales
+│   │   ├── gnugrep
+│   │   ├── gnupg
+│   │   ├── gnused
+│   │   ├── gnutar
+│   │   ├── gzip
+│   │   ├── hicolor-icon-theme
+│   │   ├── hostname-debian
+│   │   ├── iproute2
+│   │   ├── iptables
+│   │   ├── iputils
+│   │   ├── kbd
+│   │   ├── kexec-tools
+│   │   ├── kmod
+│   │   ├── ld-library-path
+│   │   ├── less
+│   │   ├── libcap
+│   │   ├── libressl
+│   │   ├── linux-pam
+│   │   ├── lvm2
+│   │   ├── man-db
+│   │   ├── mkpasswd
+│   │   ├── nano
+│   │   ├── ncurses
+│   │   ├── nix
+│   │   ├── nix-bash-completions
+│   │   ├── nix-info
+│   │   ├── nixos-build-vms
+│   │   ├── nixos-configuration-reference-manpage
+│   │   ├── nixos-enter
+│   │   ├── nixos-firewall-tool
+│   │   ├── nixos-generate-config
+│   │   ├── nixos-help
+│   │   ├── nixos-install
+│   │   ├── nixos-manual-html
+│   │   ├── nixos-option
+│   │   ├── nixos-rebuild-ng
+│   │   ├── nixos-version
+│   │   ├── openresolv
+│   │   ├── openssh
+│   │   ├── patch
+│   │   ├── perl
+│   │   ├── procps
+│   │   ├── rsync
+│   │   ├── shadow
+│   │   ├── shared-mime-info
+│   │   ├── sound-theme-freedesktop
+│   │   ├── stow
+│   │   ├── strace
+│   │   ├── sudo
+│   │   ├── systemd
+│   │   ├── tailscale
+│   │   ├── texinfo-interactive
+│   │   ├── time
+│   │   ├── util-linux
+│   │   ├── which
+│   │   ├── xz
+│   │   └── zstd
+│   ├── Casks
+│   │   └── None
+│   ├── Brews
+│   │   └── None
 └── Users
     ├── media
-    │   ├── Profiles: media
-    │   ├── Apps: bat, newsboat, yazi, zoxide
-    │   ├── Packages: bat, cbonsai, cmatrix, fzf, gws-tui, newsboat, nyancat, pipes, tuxedo, uv, yazi, zoxide
+    │   ├── Profiles
+    │   │   └── media
+    │   ├── Apps
+    │   │   ├── bat
+    │   │   ├── newsboat
+    │   │   ├── yazi
+    │   │   └── zoxide
+    │   ├── Packages
+    │   │   ├── bat
+    │   │   ├── cbonsai
+    │   │   ├── cmatrix
+    │   │   ├── fzf
+    │   │   ├── gws-tui
+    │   │   ├── newsboat
+    │   │   ├── nyancat
+    │   │   ├── pipes
+    │   │   ├── tuxedo
+    │   │   ├── uv
+    │   │   ├── yazi
+    │   │   └── zoxide
 ```
 
 </details>
@@ -443,25 +1836,121 @@ msf
 
 ```text
 steamdeck
-├── Host modules: applicationModules.tailscale.gui, nixosModules.x86-base, profileModules.steamdeck
+├── Host modules
+│   ├── applicationModules.tailscale.gui
+│   ├── nixosModules.x86-base
+│   └── profileModules.steamdeck
 ├── Host packages
-│   ├── Apps: tailscale-core, tailscale-gui
-│   ├── Packages: acl, attr, bash-interactive, bcache-tools, bind, bzip2, coreutils-full, cpio, curl, dbus, dbus-broker,
-│   │   dhcpcd, diffutils, dosfstools, e2fsprogs, findutils, fontconfig, fuse, gawk, git, glibc, glibc-locales, gnugrep,
-│   │   gnupg, gnused, gnutar, gzip, hicolor-icon-theme, hostname-debian, iproute2, iptables, iputils, kbd, kexec-tools,
-│   │   kmod, ld-library-path, less, libcap, libressl, linux-pam, lvm2, man-db, mkpasswd, nano, ncurses, nix,
-│   │   nix-bash-completions, nix-info, nixos-build-vms, nixos-configuration-reference-manpage, nixos-enter,
-│   │   nixos-firewall-tool, nixos-generate-config, nixos-help, nixos-install, nixos-manual-html, nixos-option,
-│   │   nixos-rebuild-ng, nixos-version, openresolv, openssh, patch, perl, procps, rsync, shadow, shared-mime-info,
-│   │   sound-theme-freedesktop, stow, strace, sudo, systemd, tailscale, texinfo-interactive, time, trayscale,
-│   │   util-linux, which, xz, zstd
-│   ├── Casks: None
-│   ├── Brews: None
+│   ├── Apps
+│   │   ├── tailscale-core
+│   │   └── tailscale-gui
+│   ├── Packages
+│   │   ├── acl
+│   │   ├── attr
+│   │   ├── bash-interactive
+│   │   ├── bcache-tools
+│   │   ├── bind
+│   │   ├── bzip2
+│   │   ├── coreutils-full
+│   │   ├── cpio
+│   │   ├── curl
+│   │   ├── dbus
+│   │   ├── dbus-broker
+│   │   ├── dhcpcd
+│   │   ├── diffutils
+│   │   ├── dosfstools
+│   │   ├── e2fsprogs
+│   │   ├── findutils
+│   │   ├── fontconfig
+│   │   ├── fuse
+│   │   ├── gawk
+│   │   ├── git
+│   │   ├── glibc
+│   │   ├── glibc-locales
+│   │   ├── gnugrep
+│   │   ├── gnupg
+│   │   ├── gnused
+│   │   ├── gnutar
+│   │   ├── gzip
+│   │   ├── hicolor-icon-theme
+│   │   ├── hostname-debian
+│   │   ├── iproute2
+│   │   ├── iptables
+│   │   ├── iputils
+│   │   ├── kbd
+│   │   ├── kexec-tools
+│   │   ├── kmod
+│   │   ├── ld-library-path
+│   │   ├── less
+│   │   ├── libcap
+│   │   ├── libressl
+│   │   ├── linux-pam
+│   │   ├── lvm2
+│   │   ├── man-db
+│   │   ├── mkpasswd
+│   │   ├── nano
+│   │   ├── ncurses
+│   │   ├── nix
+│   │   ├── nix-bash-completions
+│   │   ├── nix-info
+│   │   ├── nixos-build-vms
+│   │   ├── nixos-configuration-reference-manpage
+│   │   ├── nixos-enter
+│   │   ├── nixos-firewall-tool
+│   │   ├── nixos-generate-config
+│   │   ├── nixos-help
+│   │   ├── nixos-install
+│   │   ├── nixos-manual-html
+│   │   ├── nixos-option
+│   │   ├── nixos-rebuild-ng
+│   │   ├── nixos-version
+│   │   ├── openresolv
+│   │   ├── openssh
+│   │   ├── patch
+│   │   ├── perl
+│   │   ├── procps
+│   │   ├── rsync
+│   │   ├── shadow
+│   │   ├── shared-mime-info
+│   │   ├── sound-theme-freedesktop
+│   │   ├── stow
+│   │   ├── strace
+│   │   ├── sudo
+│   │   ├── systemd
+│   │   ├── tailscale
+│   │   ├── texinfo-interactive
+│   │   ├── time
+│   │   ├── trayscale
+│   │   ├── util-linux
+│   │   ├── which
+│   │   ├── xz
+│   │   └── zstd
+│   ├── Casks
+│   │   └── None
+│   ├── Brews
+│   │   └── None
 └── Users
     ├── deck
-    │   ├── Profiles: deck
-    │   ├── Apps: bat, newsboat, yazi, zoxide
-    │   ├── Packages: bat, cbonsai, cmatrix, fzf, gws-tui, newsboat, nyancat, pipes, tuxedo, uv, yazi, zoxide
+    │   ├── Profiles
+    │   │   └── deck
+    │   ├── Apps
+    │   │   ├── bat
+    │   │   ├── newsboat
+    │   │   ├── yazi
+    │   │   └── zoxide
+    │   ├── Packages
+    │   │   ├── bat
+    │   │   ├── cbonsai
+    │   │   ├── cmatrix
+    │   │   ├── fzf
+    │   │   ├── gws-tui
+    │   │   ├── newsboat
+    │   │   ├── nyancat
+    │   │   ├── pipes
+    │   │   ├── tuxedo
+    │   │   ├── uv
+    │   │   ├── yazi
+    │   │   └── zoxide
 ```
 
 </details>

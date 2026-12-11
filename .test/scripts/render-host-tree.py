@@ -6,7 +6,6 @@ import json
 from pathlib import Path
 import re
 import subprocess
-from textwrap import wrap
 
 ROOT = Path(__file__).resolve().parents[2]
 START = "<!-- host-tree:start -->"
@@ -15,15 +14,11 @@ MODULE = re.compile(r"\bself\.((?:application|common|darwin|development|device|n
 
 
 def package_lines(label, values, branch, continuation):
-    text = ", ".join(values) or "None"
-    return wrap(
-        text,
-        width=120,
-        initial_indent=f"{branch}{label}: ",
-        subsequent_indent=continuation,
-        break_on_hyphens=False,
-        break_long_words=False,
-    )
+    values = values or ["None"]
+    return [f"{branch}{label}"] + [
+        f"{continuation}{'└── ' if index == len(values) - 1 else '├── '}{value}"
+        for index, value in enumerate(values)
+    ]
 
 
 def render(inventory, declarations):

@@ -24,10 +24,16 @@ class HostTreeTests(unittest.TestCase):
         }
         tree = host_tree.render(inventory, {"example": ["darwinModules.workstation-base"]})
         self.assertIn("### Darwin · aarch64-darwin", tree)
-        self.assertIn("Host modules: darwinModules.workstation-base", tree)
-        self.assertIn("│   ├── Packages: daemon", tree)
-        self.assertIn("    │   ├── Profiles: work", tree)
-        self.assertIn("    │   ├── Packages: vim", tree)
+        self.assertIn("Host modules\n│   └── darwinModules.workstation-base", tree)
+        self.assertIn("│   ├── Packages\n│   │   └── daemon", tree)
+        self.assertIn("    │   ├── Profiles\n    │   │   └── work", tree)
+        self.assertIn("    │   ├── Packages\n    │   │   └── vim", tree)
+
+    def test_lists_each_value_on_its_own_branch(self):
+        self.assertEqual(host_tree.package_lines("Apps", ["one", "two"], "├── ", "│   "),
+                         ["├── Apps", "│   ├── one", "│   └── two"])
+        self.assertEqual(host_tree.package_lines("Apps", [], "├── ", "│   "),
+                         ["├── Apps", "│   └── None"])
 
     def test_replaces_generated_section_and_keeps_surrounding_text(self):
         original = "# Project\n"
