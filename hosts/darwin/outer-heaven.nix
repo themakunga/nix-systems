@@ -51,6 +51,7 @@ in {
           pkgs,
           ...
         }: {
+          environment.variables.OPENCODE_DISABLE_FREE_MODELS = "1";
           sops.secrets."applications/gemini/api-key".owner = "nicolas";
           system.defaults.dock.persistent-apps = [
             "/Applications/Firefox.app"
