@@ -36,20 +36,32 @@
       ++ lib.optionals llamaEnabled [llama.package unstable.stable-diffusion-cpp unstable.whisper-cpp ffmpeg]
       ++ lib.optional opencodeEnabled unstable.opencode;
     commands = ["ai" "ai-route" "ai-model" "ai-server" "ai-image" "ai-vision" "ai-transcribe" "ai-speak" "ai-embed"];
-    wrappers = map (name:
-      pkgs.writeShellApplication {
-        inherit name;
-        runtimeInputs = tools;
+    wrappers =
+      map (name:
+        pkgs.writeShellApplication {
+          inherit name;
+          runtimeInputs = tools;
+          text = ''
+            script="$HOME/.local/bin/${name}"
+            if [ ! -f "$script" ]; then
+              echo "Missing local-ai dotfiles: $script" >&2
+              exit 1
+            fi
+            exec bash "$script" "$@"
+          '';
+        })
+      commands
+      ++ lib.optional (opencodeEnabled && pkgs.stdenv.isDarwin) (pkgs.writeShellApplication {
+        name = "opencode";
+        runtimeInputs = [pkgs.coreutils pkgs.unstable.opencode];
         text = ''
-          script="$HOME/.local/bin/${name}"
-          if [ ! -f "$script" ]; then
-            echo "Missing local-ai dotfiles: $script" >&2
-            exit 1
+          secret="${config.sops.secrets."applications/openai/api-key".path}"
+          if [ -r "$secret" ]; then
+            export OPENAI_API_KEY="$(cat "$secret")"
           fi
-          exec bash "$script" "$@"
+          exec ${pkgs.unstable.opencode}/bin/opencode "$@"
         '';
-      })
-    commands;
+      });
     serverArgs =
       [
         "${pkgs.bash}/bin/bash"

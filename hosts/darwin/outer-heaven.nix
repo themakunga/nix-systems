@@ -52,6 +52,10 @@ in {
           ...
         }: {
           sops.secrets."applications/gemini/api-key".owner = "nicolas";
+          sops.secrets."applications/openai/api-key" = {
+            owner = "nicolas";
+            mode = "0400";
+          };
           system.defaults.dock.persistent-apps = [
             "/Applications/Firefox.app"
             "/Applications/WezTerm.app"
