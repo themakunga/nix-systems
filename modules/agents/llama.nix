@@ -28,6 +28,11 @@
             description = "llama.cpp package.";
           };
           server.enable = lib.mkEnableOption "the local llama.cpp router service";
+          profile = lib.mkOption {
+            type = lib.types.nullOr (lib.types.enum ["qwen27b"]);
+            default = null;
+            description = "Select a public local AI profile for llama.cpp and OpenCode. Null uses the default presets.";
+          };
           host = lib.mkOption {
             type = lib.types.str;
             default = "127.0.0.1";

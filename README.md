@@ -441,10 +441,12 @@ outer-heaven
 │   │   ├── halloy
 │   │   ├── handy
 │   │   ├── jira
+│   │   ├── llama
 │   │   ├── matcha
 │   │   ├── nchat
 │   │   ├── neovim
 │   │   ├── obsidian
+│   │   ├── opencode
 │   │   ├── point-reader
 │   │   ├── qmk
 │   │   ├── tailscale-core
@@ -458,6 +460,15 @@ outer-heaven
 │   │   ├── actionlint
 │   │   ├── aerospace
 │   │   ├── agnix-lsp
+│   │   ├── ai
+│   │   ├── ai-embed
+│   │   ├── ai-image
+│   │   ├── ai-model
+│   │   ├── ai-route
+│   │   ├── ai-server
+│   │   ├── ai-speak
+│   │   ├── ai-transcribe
+│   │   ├── ai-vision
 │   │   ├── alejandra
 │   │   ├── argo-workflows
 │   │   ├── argocd
@@ -547,6 +558,7 @@ outer-heaven
 │   │   ├── lazygit
 │   │   ├── lazyjira
 │   │   ├── lazysql
+│   │   ├── llama-cpp
 │   │   ├── lua
 │   │   ├── lua-language-server
 │   │   ├── matcha
@@ -562,6 +574,7 @@ outer-heaven
 │   │   ├── npm-check-updates
 │   │   ├── oh-my-posh
 │   │   ├── ollama
+│   │   ├── opencode
 │   │   ├── opentofu
 │   │   ├── pandoc-cli
 │   │   ├── pinentry

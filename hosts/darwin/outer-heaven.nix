@@ -51,7 +51,6 @@ in {
           pkgs,
           ...
         }: {
-          environment.variables.OPENCODE_DISABLE_FREE_MODELS = "1";
           sops.secrets."applications/gemini/api-key".owner = "nicolas";
           system.defaults.dock.persistent-apps = [
             "/Applications/Firefox.app"
@@ -99,6 +98,15 @@ in {
               dbeaver.enable = true;
               claude-code.enable = true;
               matcha.enable = true;
+              opencode = {
+                enable = true;
+                disableFreeModels = true;
+              };
+              llama = {
+                enable = true;
+                profile = "qwen27b";
+                server.enable = true;
+              };
               jira.enable = true;
               cliamp.enable = true;
               tuifeed.enable = true;

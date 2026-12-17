@@ -14,6 +14,10 @@
     apps = config.my.apps;
     llama = apps.llama or {};
     llamaEnabled = llama.enable or false;
+    profilePackage =
+      if (llama.profile or null) == null
+      then null
+      else "local-ai-${llama.profile}";
     coding = builtins.any (name: apps.${name}.enable or false) ["codex" "claude-code" "opencode" "gemini-cli"];
     opencodeEnabled = apps.opencode.enable or false;
     local = llamaEnabled || opencodeEnabled;
@@ -57,6 +61,11 @@
         "--models-max"
         (toString llama.maxModels)
       ]
+      # launchd starts before Stow on Darwin.
+      ++ lib.optionals (profilePackage != null) [
+        "--models-preset"
+        "${config.my.dotfiles.path}/${profilePackage}/.config/ai/host/models.ini"
+      ]
       ++ llama.extraArgs;
   in {
     imports = [self.applicationModules.agent-workspace];
@@ -68,12 +77,17 @@
       (lib.mkIf (coding || local) {
         my.dotfiles = {
           enable = true;
-          packages = [
-            {
-              name = "local-ai";
+          packages =
+            [
+              {
+                name = "local-ai";
+                isConfig = false;
+              }
+            ]
+            ++ lib.optional (llamaEnabled && profilePackage != null) {
+              name = profilePackage;
               isConfig = false;
-            }
-          ];
+            };
         };
       })
       (lib.mkIf local {
