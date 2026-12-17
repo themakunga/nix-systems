@@ -1254,6 +1254,267 @@ black-mesa
 </details>
 
 <details>
+<summary><code>marco</code> · root</summary>
+
+```text
+marco
+├── Host modules
+│   ├── nixosModules.travel-router
+│   ├── profileModules.root
+│   ├── rpiModules.base
+│   └── rpiModules.sd-pi5
+├── Host packages
+│   ├── Apps
+│   │   └── None
+│   ├── Packages
+│   │   ├── acl
+│   │   ├── attr
+│   │   ├── bash-interactive
+│   │   ├── bcache-tools
+│   │   ├── bind
+│   │   ├── bzip2
+│   │   ├── ccrypt
+│   │   ├── coreutils-full
+│   │   ├── cpio
+│   │   ├── cryptsetup
+│   │   ├── curl
+│   │   ├── dbus
+│   │   ├── dbus-broker
+│   │   ├── ddrescue
+│   │   ├── diffutils
+│   │   ├── disko
+│   │   ├── dosfstools
+│   │   ├── e2fsprogs
+│   │   ├── efibootmgr
+│   │   ├── efivar
+│   │   ├── findutils
+│   │   ├── fontconfig
+│   │   ├── fuse
+│   │   ├── gawk
+│   │   ├── git
+│   │   ├── glibc
+│   │   ├── glibc-locales
+│   │   ├── gnugrep
+│   │   ├── gnused
+│   │   ├── gnutar
+│   │   ├── gptfdisk
+│   │   ├── gzip
+│   │   ├── hdparm
+│   │   ├── hicolor-icon-theme
+│   │   ├── hostname-debian
+│   │   ├── iproute2
+│   │   ├── iptables
+│   │   ├── iputils
+│   │   ├── iw
+│   │   ├── jq
+│   │   ├── kbd
+│   │   ├── kexec-tools
+│   │   ├── kmod
+│   │   ├── less
+│   │   ├── libcap
+│   │   ├── libressl
+│   │   ├── linux-pam
+│   │   ├── lvm2
+│   │   ├── man-db
+│   │   ├── mkpasswd
+│   │   ├── modemmanager
+│   │   ├── ms-sys
+│   │   ├── mtools
+│   │   ├── nano
+│   │   ├── ncurses
+│   │   ├── networkmanager
+│   │   ├── nix
+│   │   ├── nix-bash-completions
+│   │   ├── nix-info
+│   │   ├── nixos-build-vms
+│   │   ├── nixos-enter
+│   │   ├── nixos-firewall-tool
+│   │   ├── nixos-generate-config
+│   │   ├── nixos-install
+│   │   ├── nixos-option
+│   │   ├── nixos-rebuild-ng
+│   │   ├── nixos-version
+│   │   ├── nvme-cli
+│   │   ├── openresolv
+│   │   ├── openssh
+│   │   ├── parted
+│   │   ├── patch
+│   │   ├── pciutils
+│   │   ├── perl
+│   │   ├── polkit
+│   │   ├── procps
+│   │   ├── rsync
+│   │   ├── screen
+│   │   ├── sdparm
+│   │   ├── shadow
+│   │   ├── shared-mime-info
+│   │   ├── smartmontools
+│   │   ├── socat
+│   │   ├── sound-theme-freedesktop
+│   │   ├── sshfs-fuse
+│   │   ├── strace
+│   │   ├── sudo
+│   │   ├── systemd
+│   │   ├── tailscale
+│   │   ├── tcpdump
+│   │   ├── testdisk
+│   │   ├── time
+│   │   ├── unzip
+│   │   ├── usbutils
+│   │   ├── util-linux
+│   │   ├── vim
+│   │   ├── w3m
+│   │   ├── which
+│   │   ├── wpa_supplicant
+│   │   ├── xz
+│   │   ├── zip
+│   │   └── zstd
+│   ├── Casks
+│   │   └── None
+│   ├── Brews
+│   │   └── None
+└── Users
+    ├── root
+    │   ├── Profiles
+    │   │   └── root
+    │   ├── Apps
+    │   │   └── None
+    │   ├── Packages
+    │   │   └── None
+```
+
+</details>
+
+<details>
+<summary><code>polo</code> · root</summary>
+
+```text
+polo
+├── Host modules
+│   ├── nixosModules.travel-router
+│   ├── profileModules.root
+│   ├── rpiModules.base
+│   └── rpiModules.sd-zero2w
+├── Host packages
+│   ├── Apps
+│   │   └── None
+│   ├── Packages
+│   │   ├── acl
+│   │   ├── attr
+│   │   ├── bash-interactive
+│   │   ├── bcache-tools
+│   │   ├── bind
+│   │   ├── bzip2
+│   │   ├── ccrypt
+│   │   ├── coreutils-full
+│   │   ├── cpio
+│   │   ├── cryptsetup
+│   │   ├── curl
+│   │   ├── dbus
+│   │   ├── dbus-broker
+│   │   ├── ddrescue
+│   │   ├── dhcpcd
+│   │   ├── diffutils
+│   │   ├── disko
+│   │   ├── dosfstools
+│   │   ├── e2fsprogs
+│   │   ├── efibootmgr
+│   │   ├── efivar
+│   │   ├── findutils
+│   │   ├── fontconfig
+│   │   ├── fuse
+│   │   ├── gawk
+│   │   ├── git
+│   │   ├── glibc
+│   │   ├── glibc-locales
+│   │   ├── gnugrep
+│   │   ├── gnused
+│   │   ├── gnutar
+│   │   ├── gptfdisk
+│   │   ├── gzip
+│   │   ├── hdparm
+│   │   ├── hicolor-icon-theme
+│   │   ├── hostname-debian
+│   │   ├── iproute2
+│   │   ├── iptables
+│   │   ├── iputils
+│   │   ├── iw
+│   │   ├── jq
+│   │   ├── kbd
+│   │   ├── kexec-tools
+│   │   ├── kmod
+│   │   ├── less
+│   │   ├── libcap
+│   │   ├── libressl
+│   │   ├── linux-pam
+│   │   ├── lvm2
+│   │   ├── man-db
+│   │   ├── mkpasswd
+│   │   ├── ms-sys
+│   │   ├── mtools
+│   │   ├── nano
+│   │   ├── ncurses
+│   │   ├── nix
+│   │   ├── nix-bash-completions
+│   │   ├── nix-info
+│   │   ├── nixos-build-vms
+│   │   ├── nixos-enter
+│   │   ├── nixos-firewall-tool
+│   │   ├── nixos-generate-config
+│   │   ├── nixos-install
+│   │   ├── nixos-option
+│   │   ├── nixos-rebuild-ng
+│   │   ├── nixos-version
+│   │   ├── nvme-cli
+│   │   ├── openresolv
+│   │   ├── openssh
+│   │   ├── parted
+│   │   ├── patch
+│   │   ├── pciutils
+│   │   ├── perl
+│   │   ├── procps
+│   │   ├── rsync
+│   │   ├── screen
+│   │   ├── sdparm
+│   │   ├── shadow
+│   │   ├── shared-mime-info
+│   │   ├── smartmontools
+│   │   ├── socat
+│   │   ├── sound-theme-freedesktop
+│   │   ├── sshfs-fuse
+│   │   ├── strace
+│   │   ├── sudo
+│   │   ├── systemd
+│   │   ├── tailscale
+│   │   ├── tcpdump
+│   │   ├── testdisk
+│   │   ├── time
+│   │   ├── unzip
+│   │   ├── usbutils
+│   │   ├── util-linux
+│   │   ├── vim
+│   │   ├── w3m
+│   │   ├── which
+│   │   ├── xz
+│   │   ├── zip
+│   │   └── zstd
+│   ├── Casks
+│   │   └── None
+│   ├── Brews
+│   │   └── None
+└── Users
+    ├── root
+    │   ├── Profiles
+    │   │   └── root
+    │   ├── Apps
+    │   │   └── None
+    │   ├── Packages
+    │   │   └── None
+```
+
+</details>
+
+<details>
 <summary><code>valve</code> · root</summary>
 
 ```text

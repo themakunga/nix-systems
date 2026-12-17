@@ -12,9 +12,11 @@ let
     black-mesa = "pihole";
     kanagawa = "nicolas";
     linux-bootstrap = "root";
+    marco = "root";
     motherbase = "nicolas";
     msf = "media";
     outer-heaven = "nicolas";
+    polo = "root";
     steamdeck = "deck";
     valve = "root";
   };
