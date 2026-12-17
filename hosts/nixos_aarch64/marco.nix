@@ -18,7 +18,9 @@
       self.rpiModules.base
       self.rpiModules.sd-pi5
       self.nixosModules.travel-router
+      self.profileModules.root
       {
+        my.primaryProfile = "root";
         networking.networkmanager.enable = true;
         networking.useDHCP = false;
       }
