@@ -1,0 +1,46 @@
+name: Build travel router images
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  image:
+    name: Build ${{ matrix.host }} SD image
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [marco, polo]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Load private-input SSH key
+        env:
+          CI_SSH_KEY_BASE64: ${{ secrets.SECRETS_REPO_SSH_KEY_BASE64 }}
+        run: bash .test/scripts/setup-ci-ssh.sh
+      - uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.GH_TOKEN_SECRETS }}
+          extra_nix_config: |
+            extra-substituters = https://cache.nixos.org https://themakunga.cachix.org
+            extra-trusted-public-keys = cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY= themakunga.cachix.org-1:6G4uSeEclXBILBnmlbDsTAapL2vE0ndx4laL02AzzR0=
+      - name: Build image and checksum
+        env:
+          HOST: ${{ matrix.host }}
+        run: |
+          set -euo pipefail
+          out=$(nix build ".#nixosConfigurations.$HOST.config.system.build.sdImage" --no-link --print-out-paths)
+          shopt -s nullglob
+          images=("$out"/sd-image/*.img.zst)
+          (( ${#images[@]} == 1 ))
+          mkdir output
+          cp -L "${images[0]}" "output/$HOST.img.zst"
+          (cd output && sha256sum "$HOST.img.zst" > "$HOST.img.zst.sha256")
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.host }}-sd-image
+          path: output/*
+          if-no-files-found: error
+      - name: Stop SSH agent
+        if: always() && env.SSH_AGENT_PID != ''
+        run: ssh-agent -k >/dev/null

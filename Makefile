@@ -203,7 +203,6 @@ build-vm: ## Levanta una VM efímera de un host NixOS para pruebas. Uso: make bu
 
 build-sd: ## Genera la imagen .img genérica (SD/USB) para un host Pi. Uso: make build-sd HOST=aperture-science
 	@echo "=> Generando imagen SD para $(HOST)..."
-	git add -A
 	nix build .#nixosConfigurations.$(HOST).config.system.build.sdImage
 	@echo "=> Imagen construida en ./result/sd-image/"
 
