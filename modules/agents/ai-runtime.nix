@@ -51,7 +51,7 @@
           '';
         })
       commands
-      ++ lib.optional (opencodeEnabled && pkgs.stdenv.isDarwin) (pkgs.writeShellApplication {
+      ++ lib.optional (opencodeEnabled && pkgs.stdenv.isDarwin && config.sops.secrets ? "applications/openai/api-key") (pkgs.writeShellApplication {
         name = "opencode";
         runtimeInputs = [pkgs.coreutils pkgs.unstable.opencode];
         text = ''
