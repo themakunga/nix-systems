@@ -11,7 +11,10 @@ APERTURE_IP ?= aperture-science.local
 # Por defecto vacío → cada switch-* buildea en el propio destino (sin cross-compile).
 BUILD_HOST ?=
 
-.PHONY: all test coverage host-tree help install-nix bootstrap-darwin switch-outer-heaven switch-outer-heaven-fix switch-kanagawa switch-kanagawa-fix switch-motherbase switch-msf switch-steamdeck deploy-aperture switch-aperture deploy-black-mesa switch-black-mesa deploy-valve switch-valve deploy-motherbase build-host build-vm build-sd build-bootstrap build-installer-x86 deploy-x86 check fmt sops-common sops-host update clean shell
+.PHONY: all test coverage host-tree help install-nix bootstrap-darwin refresh-amgmt switch-outer-heaven switch-outer-heaven-fix switch-kanagawa switch-kanagawa-fix switch-motherbase switch-msf switch-steamdeck deploy-aperture switch-aperture deploy-black-mesa switch-black-mesa deploy-valve switch-valve deploy-motherbase build-host build-vm build-sd build-bootstrap build-installer-x86 deploy-x86 check fmt sops-common sops-host update clean shell
+
+refresh-amgmt:
+	git -C "$(HOME)/.vaults/amgmt" pull --ff-only origin main
 
 all: ## Objetivo por defecto requerido por checkmake
 	@echo "No default 'all' target configured. Please specify a target like 'switch-outer-heaven'."
@@ -43,7 +46,7 @@ install-nix: ## Instala Nix oficial (Determinate Systems) habilitando Flakes aut
 	@echo "=> Instalando Nix..."
 	curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
 
-bootstrap-darwin: ## Primera instalación de Nix-Darwin en un Mac virgen. Uso: make bootstrap-darwin HOST=kanagawa
+bootstrap-darwin: refresh-amgmt ## Primera instalación de Nix-Darwin en un Mac virgen. Uso: make bootstrap-darwin HOST=kanagawa
 	@echo "=> Bootstrap inicial de Nix-Darwin para $(HOST)..."
 	nix run nix-darwin -- switch --flake .#$(HOST)
 
@@ -51,14 +54,14 @@ bootstrap-darwin: ## Primera instalación de Nix-Darwin en un Mac virgen. Uso: m
 # 🍎 DESPLIEGUES MACOS (NIX-DARWIN)
 # =========================================================
 
-switch-outer-heaven: ## Aplica la configuración en outer-heaven (Mac Principal)
+switch-outer-heaven: refresh-amgmt ## Aplica la configuración en outer-heaven (Mac Principal)
 	@echo "=> Aplicando Nix-Darwin en outer-heaven..."
 	git add -A
 	darwin-rebuild build --flake .#outer-heaven
 	sudo -H nix-env -p /nix/var/nix/profiles/system --set ./result
 	sudo -H ./result/sw/bin/darwin-rebuild activate
 
-switch-outer-heaven-fix: ## Bootstrap fix: switch sin nixos-hardware.cachix.org (401)
+switch-outer-heaven-fix: refresh-amgmt ## Bootstrap fix: switch sin nixos-hardware.cachix.org (401)
 	@echo "=> Aplicando Nix-Darwin en outer-heaven (override substituters)..."
 	git add -A
 	darwin-rebuild build --flake .#outer-heaven \
@@ -67,14 +70,14 @@ switch-outer-heaven-fix: ## Bootstrap fix: switch sin nixos-hardware.cachix.org 
 	sudo -H nix-env -p /nix/var/nix/profiles/system --set ./result
 	sudo -H ./result/sw/bin/darwin-rebuild activate
 
-switch-kanagawa: ## Aplica la configuración en kanagawa
+switch-kanagawa: refresh-amgmt ## Aplica la configuración en kanagawa
 	@echo "=> Aplicando Nix-Darwin en kanagawa..."
 	git add -A
 	darwin-rebuild build --flake .#kanagawa
 	sudo -H nix-env -p /nix/var/nix/profiles/system --set ./result
 	sudo -H ./result/sw/bin/darwin-rebuild activate
 
-switch-kanagawa-fix: ## Bootstrap fix: switch sin nixos-hardware.cachix.org (401)
+switch-kanagawa-fix: refresh-amgmt ## Bootstrap fix: switch sin nixos-hardware.cachix.org (401)
 	@echo "=> Aplicando Nix-Darwin en kanagawa (override substituters)..."
 	git add -A
 	darwin-rebuild build --flake .#kanagawa \
@@ -89,7 +92,7 @@ switch-kanagawa-fix: ## Bootstrap fix: switch sin nixos-hardware.cachix.org (401
 
 MSF_TARGET = $(if $(filter file,$(origin TARGET_IP)),msf.local,$(TARGET_IP))
 
-switch-msf: ## Switch msf over SSH. Usage: make switch-msf [TARGET_IP=msf.local]
+switch-msf: refresh-amgmt ## Switch msf over SSH. Usage: make switch-msf [TARGET_IP=msf.local]
 	@echo "=> Switching msf at $(MSF_TARGET)..."
 	nix run nixpkgs#nixos-rebuild -- switch \
 	  --flake .#msf \
@@ -97,7 +100,7 @@ switch-msf: ## Switch msf over SSH. Usage: make switch-msf [TARGET_IP=msf.local]
 	  --build-host "$(or $(BUILD_HOST),root@$(MSF_TARGET))" \
 	  --no-reexec
 
-switch-steamdeck: ## Aplica la configuración en steamdeck
+switch-steamdeck: refresh-amgmt ## Aplica la configuración en steamdeck
 	@echo "=> Aplicando NixOS en steamdeck..."
 	git add -A
 	sudo nixos-rebuild switch --flake .#steamdeck
@@ -111,14 +114,14 @@ switch-steamdeck: ## Aplica la configuración en steamdeck
 #             Build en el destino por defecto — sin cross-compile.
 #             En outer-heaven: BUILD_HOST=builder@linux-builder para usar la VM.
 
-deploy-aperture: ## [INICIAL] Instala aperture-science vía nixos-anywhere (desde bootstrap SD). Uso: make deploy-aperture [TARGET_IP=192.168.x.x]
+deploy-aperture: refresh-amgmt ## [INICIAL] Instala aperture-science vía nixos-anywhere (desde bootstrap SD). Uso: make deploy-aperture [TARGET_IP=192.168.x.x]
 	@echo "=> Instalación inicial de aperture-science en $(or $(TARGET_IP),$(APERTURE_IP)) (bootstrap → NVMe)..."
 	git add -A
 	./.test/scripts/deploy.sh $(or $(TARGET_IP),$(APERTURE_IP)) .#aperture-science
 
 APERTURE_TARGET = $(if $(filter file,$(origin TARGET_IP)),$(APERTURE_IP),$(TARGET_IP))
 
-switch-aperture: ## Switch aperture-science over SSH. Usage: make switch-aperture [TARGET_IP=aperture-science.local]
+switch-aperture: refresh-amgmt ## Switch aperture-science over SSH. Usage: make switch-aperture [TARGET_IP=aperture-science.local]
 	@echo "=> Switching aperture-science at $(APERTURE_TARGET)..."
 	nix run nixpkgs#nixos-rebuild -- switch \
 	  --flake .#aperture-science \
@@ -148,7 +151,7 @@ deploy-black-mesa: ## [INICIAL] Instala black-mesa (Pi Zero/3) vía nixos-anywhe
 	git add -A
 	./.test/scripts/deploy.sh $(TARGET_IP) .#black-mesa
 
-switch-black-mesa: ## [UPDATE] Actualiza black-mesa en ejecución vía nixos-rebuild. Uso: make switch-black-mesa TARGET_IP=192.168.x.x
+switch-black-mesa: refresh-amgmt ## [UPDATE] Actualiza black-mesa en ejecución vía nixos-rebuild. Uso: make switch-black-mesa TARGET_IP=192.168.x.x
 	@echo "=> Actualizando black-mesa en $(TARGET_IP)..."
 	git add -A
 	nix run nixpkgs#nixos-rebuild -- switch \
@@ -161,7 +164,7 @@ deploy-valve: ## [INICIAL] Instala valve (Pi 5) vía nixos-anywhere. Uso: make d
 	git add -A
 	./.test/scripts/deploy.sh $(TARGET_IP) .#valve
 
-switch-valve: ## [UPDATE] Actualiza valve en ejecución vía nixos-rebuild. Uso: make switch-valve TARGET_IP=192.168.x.x
+switch-valve: refresh-amgmt ## [UPDATE] Actualiza valve en ejecución vía nixos-rebuild. Uso: make switch-valve TARGET_IP=192.168.x.x
 	@echo "=> Actualizando valve en $(TARGET_IP)..."
 	git add -A
 	nix run nixpkgs#nixos-rebuild -- switch \
@@ -176,7 +179,7 @@ switch-valve: ## [UPDATE] Actualiza valve en ejecución vía nixos-rebuild. Uso:
 # Keep other targets' legacy default while honoring explicit TARGET_IP overrides.
 MOTHERBASE_TARGET = $(if $(filter file,$(origin TARGET_IP)),motherbase.local,$(TARGET_IP))
 
-switch-motherbase: ## Switch motherbase over SSH. Usage: make switch-motherbase TARGET_IP=motherbase.local
+switch-motherbase: refresh-amgmt ## Switch motherbase over SSH. Usage: make switch-motherbase TARGET_IP=motherbase.local
 	@echo "=> Switching motherbase at $(MOTHERBASE_TARGET)..."
 	nix run nixpkgs#nixos-rebuild -- switch \
 	  --flake .#motherbase \
