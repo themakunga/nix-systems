@@ -28,6 +28,7 @@ in {
         self.applicationModules.matcha
         self.applicationModules.nlm
         self.applicationModules.cliamp
+        self.applicationModules.artcraft
         self.darwinModules.tiling
         self.developmentModules.ios-terminal
         self.profileModules.personal
@@ -47,6 +48,7 @@ in {
             apps = {
               qmk.enable = true;
               cliamp.enable = true;
+              artcraft.enable = true;
               matcha.enable = true;
               glados-tts.enable = true;
               nlm.enable = true;
