@@ -29,6 +29,7 @@ in {
         self.applicationModules.nlm
         self.applicationModules.cliamp
         self.applicationModules.artcraft
+        self.applicationModules.obs
         self.darwinModules.tiling
         self.developmentModules.ios-terminal
         self.profileModules.personal
@@ -49,6 +50,7 @@ in {
               qmk.enable = true;
               cliamp.enable = true;
               artcraft.enable = true;
+              obs.enable = true;
               matcha.enable = true;
               glados-tts.enable = true;
               nlm.enable = true;
