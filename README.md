@@ -120,9 +120,11 @@ Homebrew casks and formulae appear in the host branch because nix-darwin install
 ```text
 kanagawa
 ├── Host modules
+│   ├── applicationModules.artcraft
 │   ├── applicationModules.cliamp
 │   ├── applicationModules.matcha
 │   ├── applicationModules.nlm
+│   ├── applicationModules.obs
 │   ├── darwinModules.tiling
 │   ├── darwinModules.workstation-base
 │   ├── developmentModules.ios-terminal
@@ -349,11 +351,15 @@ kanagawa
 │   │   ├── halloy
 │   │   ├── handy
 │   │   ├── iterm2
+│   │   ├── lightcraft
+│   │   ├── obs
 │   │   ├── obsidian
 │   │   ├── okta-verify
 │   │   ├── openlens
 │   │   ├── openlogi
+│   │   ├── photocraft
 │   │   ├── reminders-menubar
+│   │   ├── soundcraft
 │   │   ├── tailscale-app
 │   │   ├── typora
 │   │   ├── wezterm
@@ -367,6 +373,7 @@ kanagawa
     │   ├── Profiles
     │   │   └── personal
     │   ├── Apps
+    │   │   ├── artcraft
     │   │   ├── bat
     │   │   ├── cspell
     │   │   ├── firefox
@@ -374,6 +381,7 @@ kanagawa
     │   │   ├── glow
     │   │   ├── irssi
     │   │   ├── newsboat
+    │   │   ├── obs
     │   │   ├── wechat
     │   │   ├── yazi
     │   │   └── zoxide
