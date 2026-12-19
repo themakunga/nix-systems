@@ -122,6 +122,7 @@ kanagawa
 ├── Host modules
 │   ├── applicationModules.artcraft
 │   ├── applicationModules.cliamp
+│   ├── applicationModules.colab-cli
 │   ├── applicationModules.matcha
 │   ├── applicationModules.nlm
 │   ├── applicationModules.obs
@@ -138,6 +139,7 @@ kanagawa
 │   │   ├── claude-code
 │   │   ├── cliamp
 │   │   ├── codex
+│   │   ├── colab-cli
 │   │   ├── gcloud
 │   │   ├── gemini-cli
 │   │   ├── ghostty
@@ -367,6 +369,7 @@ kanagawa
 │   │   └── zen
 │   ├── Brews
 │   │   ├── espeak-ng
+│   │   ├── google-colab-cli
 │   │   ├── mas
 │   │   └── xcode-build-server
 └── Users

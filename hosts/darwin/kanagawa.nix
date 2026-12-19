@@ -27,6 +27,7 @@ in {
         self.darwinModules.workstation-base
         self.applicationModules.matcha
         self.applicationModules.nlm
+        self.applicationModules.colab-cli
         self.applicationModules.cliamp
         self.applicationModules.artcraft
         self.applicationModules.obs
@@ -54,6 +55,7 @@ in {
               matcha.enable = true;
               glados-tts.enable = true;
               nlm.enable = true;
+              colab-cli.enable = true;
               claude-code.enable = true;
               opencode.enable = true;
               gemini-cli.enable = true;
