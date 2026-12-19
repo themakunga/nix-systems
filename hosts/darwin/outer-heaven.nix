@@ -88,6 +88,53 @@ in {
               lua5_4
               taplo
               rclone
+              (let
+                piper =
+                  (unstable.piper-tts.override {
+                    withTrain = true;
+                    withHTTP = false;
+                    withJapanese = false;
+                  }).overridePythonAttrs (_: {
+                    version = "1.9.2";
+                    src = unstable.fetchFromGitHub {
+                      owner = "OHF-Voice";
+                      repo = "piper1-gpl";
+                      rev = "cb32f9bd2cbb308aa01bb2c5503190654d22641d";
+                      hash = "sha256-tK9xXGsyT8mWSr9H1wejH76Z+mY1K/HZCVh2hA9j7fY=";
+                    };
+                    patches = [];
+                    postPatch = ''
+                      cat > CMakeLists.txt <<'CMAKE'
+                      cmake_minimum_required(VERSION 3.26)
+                      project(piper LANGUAGES C CXX)
+                      find_package(Python COMPONENTS Development.Module Development.SABIModule REQUIRED)
+                      find_package(PkgConfig REQUIRED)
+                      pkg_check_modules(ESPEAKNG REQUIRED IMPORTED_TARGET espeak-ng)
+                      add_library(espeakbridge MODULE src/piper_tts/espeakbridge.c)
+                      target_link_libraries(espeakbridge PRIVATE PkgConfig::ESPEAKNG Python::SABIModule)
+                      set_target_properties(espeakbridge PROPERTIES PREFIX "")
+                      install(TARGETS espeakbridge LIBRARY DESTINATION .)
+                      CMAKE
+                    '';
+                    postBuild = ''
+                      cythonize --inplace src/piper_tts/train/vits/monotonic_align/core.pyx
+                    '';
+                    postInstall = ''
+                      package="$out/${unstable.python3.sitePackages}/piper_tts"
+                      ln -s ${unstable.espeak-ng}/share/espeak-ng-data "$package/espeak-ng-data"
+                      target="$package/train/vits/monotonic_align/monotonic_align"
+                      mkdir -p "$target"
+                      cp src/piper_tts/train/vits/monotonic_align/core*.so "$target/"
+                    '';
+                    pythonImportsCheck = ["piper_tts" "piper_tts.train" "piper_tts.train.vits"];
+                  });
+                python = unstable.python3.withPackages (ps: [(ps.toPythonModule piper)]);
+              in
+                writeShellScriptBin "piper-train" ''
+                  export NUMBA_CACHE_DIR="''${NUMBA_CACHE_DIR:-''${XDG_CACHE_HOME:-$HOME/.cache}/piper-train/numba}"
+                  mkdir -p "$NUMBA_CACHE_DIR"
+                  exec ${python}/bin/python3 -m piper_tts.train "$@"
+                '')
               ffmpeg
               mpv
             ];
