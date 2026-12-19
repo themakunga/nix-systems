@@ -89,12 +89,37 @@ in {
               taplo
               rclone
               (let
+                espeak =
+                  (unstable.espeak-ng.override {
+                    asyncSupport = false;
+                    klattSupport = false;
+                    mbrolaSupport = false;
+                    pcaudiolibSupport = false;
+                    sonicSupport = false;
+                    speechPlayerSupport = false;
+                  }).overrideAttrs (old: {
+                    src = unstable.fetchFromGitHub {
+                      owner = "espeak-ng";
+                      repo = "espeak-ng";
+                      rev = "724808c5a83f9ef95fdd0db886ba7ba537ff224a";
+                      hash = "sha256-Nh8GqhHBmKMeadrsHrCQ/4F4kEuheu0DuIXF1QiOmNw=";
+                    };
+                    patches = [];
+                    buildInputs = (old.buildInputs or []) ++ [unstable.sonic];
+                    NIX_CFLAGS_COMPILE = (old.NIX_CFLAGS_COMPILE or "") + " -DN_PATH_HOME=4096";
+                    postPatch =
+                      (old.postPatch or "")
+                      + ''
+                        sed -i -E '/^  ipa (tS|dZ|S|N|X)$/d' phsource/ph_kyrgyz
+                      '';
+                  });
                 piper =
                   (unstable.piper-tts.override {
                     withTrain = true;
                     withHTTP = false;
                     withJapanese = false;
                   }).overridePythonAttrs (_: {
+                    buildInputs = [espeak];
                     version = "1.9.2";
                     src = unstable.fetchFromGitHub {
                       owner = "OHF-Voice";
@@ -121,10 +146,14 @@ in {
                     '';
                     postInstall = ''
                       package="$out/${unstable.python3.sitePackages}/piper_tts"
-                      ln -s ${unstable.espeak-ng}/share/espeak-ng-data "$package/espeak-ng-data"
+                      ln -s ${espeak}/share/espeak-ng-data "$package/espeak-ng-data"
                       target="$package/train/vits/monotonic_align/monotonic_align"
                       mkdir -p "$target"
                       cp src/piper_tts/train/vits/monotonic_align/core*.so "$target/"
+                    '';
+                    preCheck = ''
+                      export NUMBA_CACHE_DIR="$TMPDIR/piper-numba"
+                      mkdir -p "$NUMBA_CACHE_DIR"
                     '';
                     pythonImportsCheck = ["piper_tts" "piper_tts.train" "piper_tts.train.vits"];
                   });

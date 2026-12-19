@@ -22,5 +22,12 @@
     shellcheck
     sops
     statix
+    zsh
   ];
+
+  shellHook = ''
+    if [[ $- == *i* && -z "''${ZSH_VERSION:-}" ]]; then
+      exec ${pkgs.zsh}/bin/zsh
+    fi
+  '';
 }
