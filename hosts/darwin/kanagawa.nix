@@ -74,6 +74,11 @@ in {
               rclone
               go-task
               ffmpeg
+              (piper-tts.override {
+                withTrain = false;
+                withHTTP = false;
+                withAlignment = false;
+              })
               mpv
               yq-go
               yamllint
