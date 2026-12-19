@@ -72,7 +72,9 @@ _: {
   in {
     key = toString ./agent-workspace.nix;
     config = lib.mkIf enabled {
-      environment.systemPackages = with pkgs; [python3 (lib.lowPrio lua) taplo jq git gh stow];
+      environment.systemPackages =
+        (with pkgs; [python3 (lib.lowPrio lua) taplo jq git gh stow])
+        ++ lib.optional (!(config.my.apps.glados-tts.enable or false)) (pkgs.callPackage ../../packages/glados-agent/package.nix {});
       system.activationScripts =
         if isDarwin
         then {
