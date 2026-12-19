@@ -57,6 +57,11 @@ in
       ./fix-darwin.patch
     ];
 
+    postPatch = lib.optionalString stdenv.isDarwin ''
+      substituteInPlace lib/ncutil/ext/clip/CMakeLists.txt \
+        --replace-fail 'if(OS_VERSION VERSION_GREATER_EQUAL "10.10.0")' 'if(APPLE)'
+    '';
+
     nativeBuildInputs = [cmake gperf libcgowm];
 
     buildInputs = [file ncurses openssl readline sqlite zlib];
