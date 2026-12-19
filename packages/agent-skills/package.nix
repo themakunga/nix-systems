@@ -33,6 +33,12 @@
     rev = "6ca0cd7db39b41b1c37e26d335c507ee92382c6d";
     hash = "sha256-26aWgnw92KcA4b6bqpbWvs6aSCwBmIsANffUI445B8U=";
   };
+  wheatley = fetchFromGitHub {
+    owner = "themakunga";
+    repo = "agent-wheatley";
+    rev = "782e871e859e81b0976f1bce6effc2dff7c34b0a";
+    hash = "sha256-b6FoAywidVBq5cJ/8bHjhBFUFP9+7agR2KVChIqHW9U=";
+  };
   simplification = runCommand "code-simplification-skill" {} ''
     cp -r ${addy}/skills/code-simplification "$out"
     chmod -R u+w "$out"
@@ -98,6 +104,14 @@ in
       path = "${ponytail}/skills/${name}";
     })
     ["ponytail" "ponytail-audit" "ponytail-debt" "ponytail-gain" "ponytail-help" "ponytail-review"]
+    ++ map (name: {
+      inherit name;
+      path = "${wheatley}/skills/${
+        if name == "context-management"
+        then "context-manager"
+        else name
+      }";
+    }) ["compact-output" "context-management" "skill-router" "token-efficiency"]
     ++ [
       {
         name = "code-simplification";
