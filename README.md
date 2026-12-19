@@ -953,6 +953,7 @@ aperture-science
 │   │   ├── git
 │   │   ├── gitlab-ci-ls
 │   │   ├── glab
+│   │   ├── glados-agent
 │   │   ├── glibc
 │   │   ├── glibc-locales
 │   │   ├── gnugrep
