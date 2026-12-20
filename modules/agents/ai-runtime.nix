@@ -57,7 +57,8 @@
         text = ''
           secret="${config.sops.secrets."applications/openai/api-key".path}"
           if [ -r "$secret" ]; then
-            export OPENAI_API_KEY="$(cat "$secret")"
+            OPENAI_API_KEY="$(cat "$secret")"
+            export OPENAI_API_KEY
           fi
           exec ${pkgs.unstable.opencode}/bin/opencode "$@"
         '';
