@@ -3,9 +3,7 @@
 # Repositorio: TheMakunga Infrastructure
 # Módulo auto-gestionado.
 # =========================================================
-# nchat — versión más reciente que nixpkgs.
-# Para actualizar: cambiar version + src.hash + libcgowm.vendorHash.
-# vendorHash: nix-build con sha256-AAA...= y leer el "got:" del error.
+# Update the upstream release and its source and Go hashes with make update-nchat.
 {
   lib,
   stdenv,
@@ -22,20 +20,20 @@
   gperf,
   withWhatsApp ? true,
 }: let
-  version = "5.19.18";
+  version = "5.21.36";
 
   src = fetchFromGitHub {
     owner = "d99kris";
     repo = "nchat";
     tag = "v${version}";
-    hash = "sha256-wEdFMR9I7W80MHWg9knzPKKpVIrjWgvWIsMnXcArSEA=";
+    hash = "sha256-qIqoiIz2DV9hPAKb6PW7P5vlO1yUwU5Y4iClhU6gMvA=";
   };
 
   libcgowm = buildGoModule {
     pname = "nchat-wmchat-libcgowm";
     inherit version src;
     sourceRoot = "${src.name}/lib/wmchat/go";
-    vendorHash = "sha256-aQbmdHGPl1N8cD6delqn5O//4jjkBWy5QLj9v3dmsDo=";
+    vendorHash = "sha256-QpSunh0PxLXTg+6TXIV7t2kzff895v99WUtnZqMMCDA=";
 
     buildPhase = ''
       runHook preBuild
@@ -68,6 +66,7 @@ in
 
     cmakeFlags = [
       (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
+      (lib.cmakeFeature "TD_GIT_COMMIT_HASH" "unknown")
       (lib.cmakeBool "HAS_WHATSAPP" withWhatsApp)
     ];
 

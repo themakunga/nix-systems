@@ -11,7 +11,7 @@ APERTURE_IP ?= aperture-science.local
 # Por defecto vacío → cada switch-* buildea en el propio destino (sin cross-compile).
 BUILD_HOST ?=
 
-.PHONY: all test coverage host-tree help install-nix bootstrap-darwin refresh-amgmt switch-outer-heaven switch-outer-heaven-fix switch-kanagawa switch-kanagawa-fix switch-motherbase switch-msf switch-steamdeck deploy-aperture switch-aperture deploy-black-mesa switch-black-mesa deploy-valve switch-valve deploy-motherbase build-host build-vm build-sd build-bootstrap build-installer-x86 deploy-x86 check fmt sops-common sops-host update clean shell
+.PHONY: all test coverage host-tree help install-nix bootstrap-darwin refresh-amgmt switch-outer-heaven switch-outer-heaven-fix switch-kanagawa switch-kanagawa-fix switch-motherbase switch-msf switch-steamdeck deploy-aperture switch-aperture deploy-black-mesa switch-black-mesa deploy-valve switch-valve deploy-motherbase build-host build-vm build-sd build-bootstrap build-installer-x86 deploy-x86 check fmt sops-common sops-host update update-nchat clean shell
 
 refresh-amgmt:
 	git -C "$(HOME)/.vaults/amgmt" pull --ff-only origin main
@@ -243,8 +243,12 @@ update: ## Actualiza las dependencias en flake.lock (nixpkgs, home-manager, etc.
 	@git diff --cached --quiet || git commit -m "chore: auto - $$(date '+%Y-%m-%d %H:%M:%S') - save changes"
 	@echo "=> Actualizando Flake Inputs..."
 	nix flake update
-	git add flake.lock
+	$(MAKE) update-nchat
+	git add flake.lock packages/nchat/package.nix
 	@git diff --cached --quiet || git commit -m "chore: auto - $$(date '+%Y-%m-%d %H:%M:%S') - update packages"
+
+update-nchat: ## Update nchat to its latest upstream release
+	nix run --inputs-from . nixpkgs#nix-update -- --flake --subpackage libcgowm --override-filename packages/nchat/package.nix --build nchat
 
 clean: ## Recolecta basura y optimiza el Nix Store
 	@echo "=> Vaciando papelera de Nix..."
