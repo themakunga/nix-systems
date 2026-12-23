@@ -49,6 +49,7 @@
           [
             # Runtime base
             (lib.hiPrio (cfg.package.withPackages (ps: [ps.pip ps.virtualenv])))
+            uv
           ]
           ++ optional cfg.enablePoetry poetry
           ++ [
