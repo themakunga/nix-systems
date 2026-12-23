@@ -328,6 +328,7 @@ kanagawa
 │   │   ├── typescript
 │   │   ├── typescript-language-server
 │   │   ├── unzip
+│   │   ├── uv
 │   │   ├── vscode-langservers-extracted
 │   │   ├── weather
 │   │   ├── weechat-bin-env
@@ -635,6 +636,7 @@ outer-heaven
 │   │   ├── typescript
 │   │   ├── typescript-language-server
 │   │   ├── unzip
+│   │   ├── uv
 │   │   ├── vscode-langservers-extracted
 │   │   ├── weather
 │   │   ├── weechat-bin-env
