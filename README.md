@@ -322,6 +322,7 @@ kanagawa
 │   │   ├── texlive-2025-r78234-final-env
 │   │   ├── tflint
 │   │   ├── tfsec
+│   │   ├── thefuck
 │   │   ├── tmux
 │   │   ├── tree-sitter
 │   │   ├── tuist
@@ -629,6 +630,7 @@ outer-heaven
 │   │   ├── texlive-2025-r78234-final-env
 │   │   ├── tflint
 │   │   ├── tfsec
+│   │   ├── thefuck
 │   │   ├── tmux
 │   │   ├── tree-sitter
 │   │   ├── tuifeed
@@ -828,6 +830,7 @@ aperture-bootstrap
 │   │   ├── systemd
 │   │   ├── tcpdump
 │   │   ├── testdisk
+│   │   ├── thefuck
 │   │   ├── time
 │   │   ├── unzip
 │   │   ├── usbutils
@@ -1056,6 +1059,7 @@ aperture-science
 │   │   ├── taplo
 │   │   ├── terraform
 │   │   ├── texlive-2025-r78234-final-env
+│   │   ├── thefuck
 │   │   ├── time
 │   │   ├── tmux
 │   │   ├── tree-sitter
@@ -1241,6 +1245,7 @@ black-mesa
 │   │   ├── tailscale
 │   │   ├── tcpdump
 │   │   ├── testdisk
+│   │   ├── thefuck
 │   │   ├── time
 │   │   ├── unzip
 │   │   ├── usbutils
@@ -1387,6 +1392,7 @@ marco
 │   │   ├── tailscale
 │   │   ├── tcpdump
 │   │   ├── testdisk
+│   │   ├── thefuck
 │   │   ├── time
 │   │   ├── unzip
 │   │   ├── usbutils
@@ -1517,6 +1523,7 @@ polo
 │   │   ├── tailscale
 │   │   ├── tcpdump
 │   │   ├── testdisk
+│   │   ├── thefuck
 │   │   ├── time
 │   │   ├── unzip
 │   │   ├── usbutils
@@ -1650,6 +1657,7 @@ valve
 │   │   ├── systemd
 │   │   ├── tcpdump
 │   │   ├── testdisk
+│   │   ├── thefuck
 │   │   ├── time
 │   │   ├── unzip
 │   │   ├── usbutils
@@ -1699,6 +1707,7 @@ linux-bootstrap
 │   ├── commonModules.arch.nixos.x64
 │   ├── commonModules.authorized-keys
 │   ├── commonModules.network
+│   ├── commonModules.thefuck
 │   └── profileModules.root
 ├── Host packages
 │   ├── Apps
@@ -1796,6 +1805,7 @@ linux-bootstrap
 │   │   ├── systemd
 │   │   ├── tcpdump
 │   │   ├── testdisk
+│   │   ├── thefuck
 │   │   ├── time
 │   │   ├── unzip
 │   │   ├── usbutils
@@ -1958,6 +1968,7 @@ motherbase
 │   │   ├── tailscale
 │   │   ├── texinfo-interactive
 │   │   ├── texlive-2025-r78234-final-env
+│   │   ├── thefuck
 │   │   ├── time
 │   │   ├── tree-sitter
 │   │   ├── unzip
@@ -2086,6 +2097,7 @@ msf
 │   │   ├── systemd
 │   │   ├── tailscale
 │   │   ├── texinfo-interactive
+│   │   ├── thefuck
 │   │   ├── time
 │   │   ├── util-linux
 │   │   ├── which
@@ -2209,6 +2221,7 @@ steamdeck
 │   │   ├── systemd
 │   │   ├── tailscale
 │   │   ├── texinfo-interactive
+│   │   ├── thefuck
 │   │   ├── time
 │   │   ├── trayscale
 │   │   ├── util-linux
