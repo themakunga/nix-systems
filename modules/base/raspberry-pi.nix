@@ -5,6 +5,7 @@
 # =========================================================
 {self, ...}: {
   flake.rpiModules.base.imports = [
+    self.commonModules.thefuck
     self.commonModules.arch.nixos.rpi
     self.commonModules.authorized-keys
     self.commonModules.network

@@ -5,6 +5,7 @@
 # =========================================================
 {self, ...}: {
   flake.nixosModules.x86-base.imports = [
+    self.commonModules.thefuck
     self.applicationModules.tailscale.core
     self.commonModules.dotfiles
     self.commonModules.agent-wiki

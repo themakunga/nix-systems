@@ -5,6 +5,7 @@
 # =========================================================
 {self, ...}: {
   flake.darwinModules.workstation-base.imports = [
+    self.commonModules.thefuck
     self.applicationModules.ai
     self.applicationModules.point-reader
     self.applicationModules.glados-tts

@@ -31,6 +31,7 @@ in {
       ]
       ++ [
         self.commonModules.arch.nixos.x64
+        self.commonModules.thefuck
         self.commonModules.authorized-keys
         self.commonModules.network
       ]
