@@ -134,11 +134,16 @@ in {
         postActivation.text = ''
           echo "Setting up macOS Terminal profile..."
           if ! defaults read com.apple.Terminal "Window Settings" 2>/dev/null | grep -q "TokyoNight-Storm"; then
-            open -g -a Terminal.app "/Users/nicolas/Projects/personal/public-dotfiles/terminal/TokyoNight-Storm.terminal"
-            sleep 1
+            if open -g -a Terminal.app "/Users/nicolas/Projects/personal/public-dotfiles/terminal/TokyoNight-Storm.terminal"; then
+              sleep 1
+            else
+              echo "Terminal profile setup skipped: could not open Terminal."
+            fi
           fi
-          defaults write com.apple.Terminal "Default Window Settings" -string "TokyoNight-Storm"
-          defaults write com.apple.Terminal "Startup Window Settings" -string "TokyoNight-Storm"
+          if defaults read com.apple.Terminal "Window Settings" 2>/dev/null | grep -q "TokyoNight-Storm"; then
+            defaults write com.apple.Terminal "Default Window Settings" -string "TokyoNight-Storm"
+            defaults write com.apple.Terminal "Startup Window Settings" -string "TokyoNight-Storm"
+          fi
         '';
       };
     };
