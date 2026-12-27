@@ -149,7 +149,7 @@ in {
                 forecast = ["d" "w"];
               };
               nix-anywhere.enable = true;
-              packages = with pkgs; [rclone btop htop glab ffmpeg mpv vim kdePackages.dolphin hyprpaper obsidian];
+              packages = with pkgs; [rclone btop htop glab ffmpeg mpv vim tdf kdePackages.dolphin hyprpaper obsidian];
               agentWiki = {
                 githubTokenFile = config.sops.secrets."applications/gh/token".path;
               };

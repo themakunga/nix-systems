@@ -625,6 +625,7 @@ outer-heaven
 │   │   ├── switchaudio-osx
 │   │   ├── tailscale
 │   │   ├── taplo
+│   │   ├── tdf
 │   │   ├── terminal-notifier
 │   │   ├── terraform-ls
 │   │   ├── texinfo-interactive
@@ -1058,6 +1059,7 @@ aperture-science
 │   │   ├── systemd
 │   │   ├── tailscale
 │   │   ├── taplo
+│   │   ├── tdf
 │   │   ├── terraform
 │   │   ├── texlive-2025-r78234-final-env
 │   │   ├── thefuck
