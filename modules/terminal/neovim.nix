@@ -38,6 +38,8 @@ in {
           pandoc
           texliveSmall
           imagemagick # snacks.image: convert/magick para rendering
+          # Snacks renders Mermaid with mmdc. Chromium is Linux-only.
+          (mermaid-cli.override (lib.optionalAttrs stdenv.isDarwin {chromium = google-chrome;}))
           ghostscript # snacks.image: gs para PDFs
           lua-language-server
           (pkgs.callPackage ../../packages/agnix-lsp/package.nix {})
