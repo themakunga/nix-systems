@@ -270,6 +270,7 @@ kanagawa
 │   │   ├── markitdown
 │   │   ├── matcha
 │   │   ├── maven
+│   │   ├── mermaid-cli
 │   │   ├── mpv-with-scripts
 │   │   ├── nchat
 │   │   ├── neovim
@@ -578,6 +579,7 @@ outer-heaven
 │   │   ├── lua-language-server
 │   │   ├── matcha
 │   │   ├── maven
+│   │   ├── mermaid-cli
 │   │   ├── mpv-with-scripts
 │   │   ├── nchat
 │   │   ├── neovim
@@ -1000,6 +1002,7 @@ aperture-science
 │   │   ├── lua-language-server
 │   │   ├── lvm2
 │   │   ├── man-db
+│   │   ├── mermaid-cli
 │   │   ├── mkpasswd
 │   │   ├── mpv-with-scripts
 │   │   ├── mtools
@@ -1925,6 +1928,7 @@ motherbase
 │   │   ├── lua-language-server
 │   │   ├── lvm2
 │   │   ├── man-db
+│   │   ├── mermaid-cli
 │   │   ├── mkpasswd
 │   │   ├── mtools
 │   │   ├── nano
