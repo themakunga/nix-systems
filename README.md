@@ -317,6 +317,7 @@ kanagawa
 │   │   ├── switchaudio-osx
 │   │   ├── tailscale
 │   │   ├── taplo
+│   │   ├── tdf
 │   │   ├── terraform-ls
 │   │   ├── texinfo-interactive
 │   │   ├── texlive-2025-r78234-final-env
