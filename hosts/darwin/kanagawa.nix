@@ -74,6 +74,7 @@ in {
               lua5_4
               taplo
               rclone
+              tdf
               go-task
               ffmpeg
               (piper-tts.override {
