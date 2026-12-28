@@ -15,7 +15,7 @@ in {
       level = "system";
       packages = [
         pkgs.jira-cli-go
-        inputs.lazyjira.packages.${pkgs.system}.lazyjira
+        inputs.lazyjira.packages.${pkgs.stdenv.hostPlatform.system}.lazyjira
       ];
     };
     sysConfig = {config, ...}: {
