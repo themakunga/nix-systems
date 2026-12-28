@@ -13,11 +13,11 @@ BUILD_HOST ?=
 
 .PHONY: all test coverage host-tree help install-nix bootstrap-darwin refresh-amgmt switch-outer-heaven switch-outer-heaven-fix switch-kanagawa switch-kanagawa-fix switch-motherbase switch-msf switch-steamdeck deploy-aperture switch-aperture deploy-black-mesa switch-black-mesa deploy-valve switch-valve deploy-motherbase build-host build-vm build-sd build-bootstrap build-installer-x86 deploy-x86 check fmt sops-common sops-host update update-nchat clean shell
 
-refresh-amgmt:
-	git -C "$(HOME)/.vaults/amgmt" pull --ff-only origin main
-
 all: ## Objetivo por defecto requerido por checkmake
 	@echo "No default 'all' target configured. Please specify a target like 'switch-outer-heaven'."
+
+refresh-amgmt: ## Save and synchronize amgmt before activation
+	./.test/scripts/sync-amgmt.sh "$(HOME)/.vaults/amgmt"
 
 test: ## Run local script regression tests
 	python3 -m unittest discover -s .test/tests

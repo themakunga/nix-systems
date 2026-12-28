@@ -21,6 +21,12 @@ sudo nixos-rebuild switch --flake github:themakunga/nix-systems#<hostname>
 darwin-rebuild switch --flake github:themakunga/nix-systems#<hostname>
 ```
 
+Before activation, the Make targets that depend on `refresh-amgmt` commit pending
+changes in `~/.vaults/amgmt` on `main`, including new files Git does not ignore.
+The script then merges `origin/main` and pushes any local commits. A conflict or
+failed Git command stops Make before activation. Resolve the problem and rerun
+the target to retry synchronization.
+
 ### Remote Linux hosts
 
 From the repository on macOS or Linux, apply these hosts' configurations over SSH:
@@ -40,7 +46,7 @@ For aperture-science, the target uses the configured Cachix cache for available 
 The cache workflow builds main; wait for it to succeed before deploying that revision for the best reuse.
 Changes not present in that build can still require compilation. The first deployment must build
 with the target's existing cache configuration before the new settings take effect.
-These targets do not stage files in Git or use local `sudo`. Existing tracked worktree changes are still part of the flake;
+These targets do not stage files in `nix-systems` or use local `sudo`. Existing tracked worktree changes are still part of the flake;
 review them before applying. This switches the complete host configuration.
 
 Check command routing without contacting or activating any host:

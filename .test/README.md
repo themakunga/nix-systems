@@ -12,3 +12,4 @@ exercise Nix modules, generated activation scripts and host configuration.
 | `publish-release.sh`, `release_version.py` | `tests/test_release_pipeline.py` |
 | `render-host-tree.py` | `tests/test_host_tree.py` |
 | `setup-ci-ssh.sh` | `tests/test_ci_secret_handling.py` |
+| `sync-amgmt.sh` | `tests/check-motherbase-switch.py` |
