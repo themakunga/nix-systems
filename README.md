@@ -423,6 +423,7 @@ kanagawa
 outer-heaven
 ├── Host modules
 │   ├── applicationModules.cliamp
+│   ├── applicationModules.google-colab-cli
 │   ├── applicationModules.jira
 │   ├── applicationModules.matcha
 │   ├── applicationModules.ollama
@@ -454,6 +455,7 @@ outer-heaven
 │   │   ├── ghostty
 │   │   ├── github-cli
 │   │   ├── glados-tts
+│   │   ├── google-colab-cli
 │   │   ├── halloy
 │   │   ├── handy
 │   │   ├── jira
