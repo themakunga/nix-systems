@@ -683,6 +683,7 @@ outer-heaven
 │   │   └── zoom
 │   ├── Brews
 │   │   ├── espeak-ng
+│   │   ├── google-colab-cli
 │   │   ├── googleworkspace-cli
 │   │   ├── mas
 │   │   └── xcode-build-server

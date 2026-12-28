@@ -25,6 +25,7 @@ in {
       ]
       ++ [
         self.darwinModules.workstation-base
+        self.applicationModules.google-colab-cli
         self.applicationModules.jira
         self.applicationModules.ollama
         self.applicationModules.cliamp
@@ -177,6 +178,7 @@ in {
             apps = {
               bruno.enable = true;
               dbeaver.enable = true;
+              google-colab-cli.enable = true;
               claude-code.enable = true;
               matcha.enable = true;
               opencode = {
