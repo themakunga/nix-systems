@@ -84,6 +84,7 @@ in {
               lua5_4
               taplo
               rclone
+              tdf
               (let
                 espeak =
                   (unstable.espeak-ng.override {

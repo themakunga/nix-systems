@@ -270,6 +270,7 @@ kanagawa
 │   │   ├── markitdown
 │   │   ├── matcha
 │   │   ├── maven
+│   │   ├── mermaid-cli
 │   │   ├── mpv-with-scripts
 │   │   ├── nchat
 │   │   ├── neovim
@@ -317,6 +318,7 @@ kanagawa
 │   │   ├── switchaudio-osx
 │   │   ├── tailscale
 │   │   ├── taplo
+│   │   ├── tdf
 │   │   ├── terraform-ls
 │   │   ├── texinfo-interactive
 │   │   ├── texlive-2025-r78234-final-env
@@ -577,6 +579,7 @@ outer-heaven
 │   │   ├── lua-language-server
 │   │   ├── matcha
 │   │   ├── maven
+│   │   ├── mermaid-cli
 │   │   ├── mpv-with-scripts
 │   │   ├── nchat
 │   │   ├── neovim
@@ -624,6 +627,7 @@ outer-heaven
 │   │   ├── switchaudio-osx
 │   │   ├── tailscale
 │   │   ├── taplo
+│   │   ├── tdf
 │   │   ├── terminal-notifier
 │   │   ├── terraform-ls
 │   │   ├── texinfo-interactive
@@ -998,6 +1002,7 @@ aperture-science
 │   │   ├── lua-language-server
 │   │   ├── lvm2
 │   │   ├── man-db
+│   │   ├── mermaid-cli
 │   │   ├── mkpasswd
 │   │   ├── mpv-with-scripts
 │   │   ├── mtools
@@ -1057,6 +1062,7 @@ aperture-science
 │   │   ├── systemd
 │   │   ├── tailscale
 │   │   ├── taplo
+│   │   ├── tdf
 │   │   ├── terraform
 │   │   ├── texlive-2025-r78234-final-env
 │   │   ├── thefuck
@@ -1922,6 +1928,7 @@ motherbase
 │   │   ├── lua-language-server
 │   │   ├── lvm2
 │   │   ├── man-db
+│   │   ├── mermaid-cli
 │   │   ├── mkpasswd
 │   │   ├── mtools
 │   │   ├── nano
