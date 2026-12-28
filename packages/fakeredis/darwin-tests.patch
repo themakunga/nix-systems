@@ -1,0 +1,43 @@
+diff --git a/test/test_internals/test_expiry_tracking.py b/test/test_internals/test_expiry_tracking.py
+--- a/test/test_internals/test_expiry_tracking.py
++++ b/test/test_internals/test_expiry_tracking.py
+@@ -108,17 +108,18 @@ def test_randomkey_only_returns_live_keys():
+     assert {db.random_key() for _ in range(200)} == {b"a", b"b", b"c"}
+
+
+-def test_hash_fields_expire_in_order_and_once():
++def test_hash_fields_expire_in_order_and_once(monkeypatch):
+     h = Hash()
+-    now = current_time()
++    now = 1000
++    monkeypatch.setattr("fakeredis.model._hash.current_time", lambda: now)
+     for field in (b"a", b"b", b"c", b"d"):
+         h[field] = b"v"
+     h.set_key_expireat(b"c", now + 20)
+     h.set_key_expireat(b"a", now + 40)
+     h.set_key_expireat(b"d", now + 10_000)
+-    time.sleep(0.03)
++    now += 30
+     assert h.keys() == [b"a", b"b", b"d"]
+-    time.sleep(0.03)
++    now += 30
+     assert h.keys() == [b"b", b"d"]
+     assert h.take_expired_fields() == [b"c", b"a"]
+     assert h.take_expired_fields() == []
+diff --git a/test/test_mixins/test_increx.py b/test/test_mixins/test_increx.py
+--- a/test/test_mixins/test_increx.py
++++ b/test/test_mixins/test_increx.py
+@@ -87,10 +87,9 @@ def test_increx_lbound_saturate(r: ClientType):
+ def test_increx_byfloat_bounds(r: ClientType):
+     r.set("key", 5)
+     assert _as_floats(testtools.raw_command(r, "INCREX", "key", "BYFLOAT", 2.5, "UBOUND", 7.4)) == [5.0, 0.0]
+-    assert _as_floats(testtools.raw_command(r, "INCREX", "key", "BYFLOAT", 2.5, "UBOUND", 7.4, "SATURATE")) == [
+-        7.4,
+-        2.4,
+-    ]
++    assert _as_floats(testtools.raw_command(r, "INCREX", "key", "BYFLOAT", 2.5, "UBOUND", 7.4, "SATURATE")) == pytest.approx(
++        [7.4, 2.4]
++    )
+
+
+ def test_increx_int_overflow(r: ClientType):
